@@ -1,0 +1,9 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+*.user
+*.suo
+
+# arquivos gerados na execução dos exercícios
+arquivos/

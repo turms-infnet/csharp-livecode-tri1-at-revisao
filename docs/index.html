@@ -1,0 +1,2608 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livecode de prática do AT de C# — Ludoteca em 13 exercícios</title>
+<meta name="description" content="Treino gratuito e interativo para o AT de C#: 13 exercícios no mesmo formato da avaliação (tipos, laços, métodos, classes, herança, interface, polimorfismo, exceções, arrays, JSON, lambdas e eventos), cada um com solução passo a passo explicada.">
+<meta name="keywords" content="C#, CSharp, .NET, AT, avaliação, exercícios C#, herança, interface, polimorfismo, record, JSON, lambda, eventos, tutorial C#, iniciantes">
+<meta name="author" content="Tiago">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7c3aed">
+<link rel="canonical" href="https://turms-infnet.github.io/csharp-livecode-tri1-at-revisao/">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Livecode de prática do AT de C#">
+<meta property="og:title" content="Livecode de prática do AT de C# — Ludoteca em 13 exercícios">
+<meta property="og:description" content="Treino gratuito e interativo para o AT de C#: 13 exercícios no mesmo formato da avaliação (tipos, laços, métodos, classes, herança, interface, polimorfismo, exceções, arrays, JSON, lambdas e eventos), cada um com solução passo a passo explicada.">
+<meta property="og:url" content="https://turms-infnet.github.io/csharp-livecode-tri1-at-revisao/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Livecode de prática do AT de C# — Ludoteca em 13 exercícios">
+<meta name="twitter:description" content="Treino gratuito e interativo para o AT de C#: 13 exercícios no mesmo formato da avaliação (tipos, laços, métodos, classes, herança, interface, polimorfismo, exceções, arrays, JSON, lambdas e eventos), cada um com solução passo a passo explicada.">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"LearningResource","name":"Livecode de prática do AT de C# — Ludoteca em 13 exercícios","description":"Treino gratuito e interativo para o AT de C#: 13 exercícios no mesmo formato da avaliação (tipos, laços, métodos, classes, herança, interface, polimorfismo, exceções, arrays, JSON, lambdas e eventos), cada um com solução passo a passo explicada.","url":"https://turms-infnet.github.io/csharp-livecode-tri1-at-revisao/","inLanguage":"pt-BR","learningResourceType":"Exercícios com solução","educationalLevel":"Iniciante","teaches":"C#, orientação a objetos, records, arquivos, JSON, lambdas, eventos","isAccessibleForFree":true}
+</script>
+<style>
+:root{
+  --bg:#fff8ec; --ink:#1f2540; --muted:#5b6385; --card:#ffffff;
+  --code:#14192e; --code2:#1d2440; --line:#e7dcc6;
+  --c1:#ff7a1a; --c2:#0ea5a4; --c3:#8b5cf6; --c4:#ec4899;
+  --c5:#2563eb; --c6:#16a34a; --c7:#eab308; --c8:#ef4444;
+  --mono:"Cascadia Code","Cascadia Mono",Consolas,"Courier New",monospace;
+  --sans:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6}
+.wrap{max-width:1024px;margin:0 auto;padding:0 22px}
+
+/* ---------- barra de navegação (só na tela) ---------- */
+nav.top{position:sticky;top:0;z-index:50;background:rgba(255,248,236,.94);backdrop-filter:blur(6px);border-bottom:2px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;align-items:center;padding:8px 22px;flex-wrap:wrap}
+nav.top a{font-size:13.5px;font-weight:600;color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:99px;background:#fff;border:1.5px solid var(--line)}
+nav.top a:hover{background:var(--c7);border-color:var(--c7)}
+#prog{height:5px;background:linear-gradient(90deg,var(--c2),var(--c1));width:0%;transition:width .3s}
+nav.top .pct{margin-left:auto;font-size:13px;color:var(--muted);font-weight:700}
+
+/* ---------- capa ---------- */
+header.capa{background:linear-gradient(135deg,#2a1b6e 0%,#5b2bd6 45%,#ff7a1a 100%);color:#fff;padding:70px 0 60px;position:relative;overflow:hidden}
+header.capa:before{content:"";position:absolute;inset:0;background:
+  radial-gradient(circle at 85% 20%,rgba(255,255,255,.18) 0 90px,transparent 91px),
+  radial-gradient(circle at 10% 90%,rgba(255,255,255,.12) 0 130px,transparent 131px)}
+header.capa .wrap{position:relative}
+header.capa .capa-grid{display:grid;grid-template-columns:6fr 4fr;gap:36px;align-items:center}
+header.capa .capa-img{display:block;width:100%;height:auto;border-radius:18px;margin:0;box-shadow:0 14px 34px rgba(0,0,0,.35);border:3px solid rgba(255,255,255,.25)}
+@media(max-width:820px){header.capa .capa-grid{grid-template-columns:1fr}header.capa .capa-img{order:-1;max-width:420px}}
+.tag{display:inline-block;background:rgba(255,255,255,.2);border:1.5px solid rgba(255,255,255,.5);padding:3px 14px;border-radius:99px;font-weight:700;font-size:14px;letter-spacing:.5px}
+header.capa h1{font-size:42px;line-height:1.08;margin:16px 0 10px;font-weight:900}
+header.capa h1 span{color:#ffe27a}
+header.capa .repo-link a,header.capa .repo-link a:visited,header.capa .repo-link a:hover{color:#fff;font-weight:700}
+header.capa p{font-size:20px;max-width:680px;margin:0 0 18px;opacity:.95}
+.passos{list-style:none;display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;padding:0}
+.passos li{background:rgba(255,255,255,.16);border:1.5px solid rgba(255,255,255,.45);border-radius:12px;padding:6px 12px;font-size:14px;font-weight:700;display:flex;align-items:center;gap:8px}
+.passos li b{background:#ffe27a;color:#2a1b6e;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+td code{white-space:nowrap}
+p.onde{background:#f3ebff;border-left:5px solid #7c4dff;border-radius:8px;padding:8px 14px;margin:8px 0}
+.chips{display:flex;gap:10px;flex-wrap:wrap}
+.chips b{background:#fff;color:var(--ink);padding:5px 14px;border-radius:12px;font-size:14px}
+
+/* ---------- capítulos ---------- */
+section.cap{padding:46px 0 10px}
+.cap-head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+.cap-num{flex:none;width:62px;height:62px;border-radius:18px;display:grid;place-items:center;font-size:30px;font-weight:900;color:#fff;background:var(--c1);box-shadow:4px 4px 0 var(--ink)}
+.cap h2{margin:0;font-size:34px;line-height:1.1;font-weight:900}
+.cap h3{font-size:23px;margin:34px 0 8px;font-weight:800}
+.cap h3:before{content:"▍";color:var(--c1);margin-right:6px}
+.lead{font-size:19px;color:var(--muted);margin:4px 0 18px}
+p{margin:.55em 0}
+code.i{font-family:var(--mono);font-size:.9em;background:#f1e7d0;padding:1px 6px;border-radius:6px;color:#8a2b00}
+.step-pill{display:inline-block;background:var(--ink);color:#fff;font-weight:800;font-size:13px;padding:2px 12px;border-radius:99px;margin-bottom:4px}
+
+/* ---------- caixas Head First ---------- */
+.box{border-radius:16px;padding:14px 18px 14px 64px;margin:18px 0;position:relative;border:2.5px solid var(--ink);background:#fff;box-shadow:5px 5px 0 var(--ink)}
+.box:before{position:absolute;left:16px;top:10px;font-size:32px}
+.box b.t{display:block;font-size:14px;letter-spacing:.8px;text-transform:uppercase;margin-bottom:2px}
+.box.py{background:#e7f6ff}.box.py:before{content:"🐍"}
+.box.warn{background:#ffeceb}.box.warn:before{content:"⚠️"}
+.box.think{background:#f3ebff}.box.think:before{content:"🧠"}
+.box.tip{background:#fff6cc}.box.tip:before{content:"💡"}
+.box.ok{background:#e6f9ec}.box.ok:before{content:"✅"}
+.box p:first-of-type{margin-top:0}
+
+/* ---------- código anotado ---------- */
+figure.anat{margin:20px 0}
+.codewin{background:var(--code);border-radius:14px;overflow:hidden;border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+.codewin .bar{background:var(--code2);color:#a9b4e6;font-family:var(--mono);font-size:13px;padding:7px 14px;display:flex;align-items:center;gap:6px}
+.codewin .bar i{width:11px;height:11px;border-radius:50%;display:inline-block;background:#ff5f56}
+.codewin .bar i:nth-child(2){background:#ffbd2e}.codewin .bar i:nth-child(3){background:#27c93f;margin-right:8px}
+pre.code{margin:0;padding:24px 18px 16px;color:#e6ebff;font-family:var(--mono);font-size:15px;line-height:2.3;overflow-x:auto;tab-size:4;font-variant-ligatures:none}
+figure.full pre.code{font-size:14px;line-height:1.6;padding:18px}
+pre.term,code,td code,th code{font-variant-ligatures:none}
+.t-kw{color:#ff9d5c;font-weight:600}.t-ty{color:#5eead4}.t-fn{color:#ffe27a}
+.t-st{color:#a3e635}.t-nu{color:#f0abfc}.t-cm{color:#7f8bb8;font-style:italic}
+
+/* marcadores numerados */
+.mk{border-bottom:3px solid;padding:1px 2px 0;border-radius:3px;position:relative;cursor:help;transition:background .15s}
+.mk:after{content:attr(data-k);position:absolute;top:-1.05em;left:-.1em;min-width:1.35em;height:1.35em;font:800 11px/1.35em var(--sans);text-align:center;border-radius:99px;color:#fff;padding:0 3px}
+.c1{--cc:var(--c1)}.c2{--cc:var(--c2)}.c3{--cc:var(--c3)}.c4{--cc:var(--c4)}
+.c5{--cc:var(--c5)}.c6{--cc:var(--c6)}.c7{--cc:var(--c7)}.c8{--cc:var(--c8)}
+.mk{border-color:var(--cc)}.mk:after{background:var(--cc)}
+.mk.on{background:color-mix(in srgb,var(--cc) 38%,transparent)}
+.mk.on:after{transform:scale(1.25)}
+
+ol.legend{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+ol.legend li{background:#fff;border:2px solid var(--line);border-left:8px solid var(--cc);border-radius:12px;padding:8px 12px;font-size:15.5px;line-height:1.45;cursor:pointer;transition:transform .12s,box-shadow .12s}
+ol.legend li.on{transform:translateY(-2px);box-shadow:3px 3px 0 var(--cc);border-color:var(--cc)}
+ol.legend li .n{display:inline-grid;place-items:center;width:23px;height:23px;border-radius:50%;background:var(--cc);color:#fff;font-weight:800;font-size:13px;margin-right:7px;vertical-align:1px}
+ol.legend li b{font-family:var(--mono);font-size:.92em;color:#8a2b00;font-variant-ligatures:none}
+ol.legend.one{grid-template-columns:1fr}
+.hint{font-size:13px;color:var(--muted);margin:6px 2px 0}
+
+/* ---------- tabelas ---------- */
+table{border-collapse:separate;border-spacing:0;width:100%;margin:16px 0;background:#fff;border:2.5px solid var(--ink);border-radius:14px;overflow:hidden;font-size:15.5px}
+th{background:var(--ink);color:#fff;text-align:left;padding:9px 12px;font-size:14px;letter-spacing:.4px}
+td{padding:9px 12px;border-top:1.5px solid var(--line);vertical-align:top}
+tr:nth-child(even) td{background:#fffaf0}
+td code,th code{font-family:var(--mono);font-size:.9em}
+td code{background:#f1e7d0;padding:1px 5px;border-radius:5px;color:#8a2b00}
+.col-py{background:#e7f6ff!important}.col-cs{background:#fff0e0!important}
+
+/* ---------- terminal e fluxos ---------- */
+pre.term{background:#0b1220;color:#9dffb0;font-family:var(--mono);font-size:14.5px;line-height:1.5;padding:14px 18px;border-radius:12px;border:2.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);overflow-x:auto;margin:16px 0}
+pre.term .u{color:#ffe27a}
+pre.term.w{color:#e6ebff}
+pre.term.r{color:#ffb3b3}
+.flow{display:flex;align-items:stretch;gap:0;flex-wrap:wrap;margin:18px 0}
+.flow .st{flex:1;min-width:140px;background:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:10px 12px;font-size:14.5px;position:relative;margin:8px 18px 8px 0;box-shadow:4px 4px 0 var(--ink)}
+.flow .st:not(:last-child):after{content:"➜";position:absolute;right:-26px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:900}
+.flow .st b{display:block;font-size:12px;letter-spacing:.7px;text-transform:uppercase;color:var(--muted)}
+.flow .st.a{background:#ffe9d6}.flow .st.b{background:#dcf7f6}.flow .st.c{background:#ece4ff}.flow .st.d{background:#ffe0ef}
+.flow code{font-family:var(--mono);font-size:.88em}
+
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:16px 0}
+.card{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:12px 16px;box-shadow:5px 5px 0 var(--ink)}
+.card h4{margin:0 0 4px;font-size:18px}
+.card.o{background:#ffe9d6}.card.t{background:#dcf7f6}.card.p{background:#ece4ff}.card.k{background:#ffe0ef}
+
+.mem{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:10px 0 4px;font-family:var(--mono);font-size:15px}
+.mem .bx{border:2.5px solid var(--ink);border-radius:10px;padding:6px 14px;background:#fff;text-align:center;min-width:90px}
+.mem .bx small{display:block;font:600 11px var(--sans);color:var(--muted)}
+.mem .arrow{font-size:20px}
+.chars{display:flex;gap:4px;margin:10px 0;font-family:var(--mono);flex-wrap:wrap}
+.chars span{display:flex;flex-direction:column;align-items:center;border:2px solid var(--ink);border-radius:7px;padding:2px 8px;background:#fff;font-weight:700}
+.chars span small{font:700 11px var(--sans);color:var(--muted)}
+.chars .g1{background:#ffe9d6}.chars .g2{background:#dcf7f6}.chars .g3{background:#ece4ff}.chars .g4{background:#ffe0ef}
+
+/* ---------- quiz / checklist / laboratório ---------- */
+.quiz{background:#fff;border:2.5px dashed var(--ink);border-radius:16px;padding:14px 18px;margin:22px 0}
+.quiz .q{font-weight:800;margin:0 0 8px}
+.quiz .q:before{content:"❓ ";}
+.quiz button{display:block;width:100%;text-align:left;font:inherit;font-size:15.5px;padding:8px 12px;margin:6px 0;border-radius:10px;border:2px solid var(--line);background:#fffaf0;cursor:pointer}
+.quiz button:hover{border-color:var(--c5)}
+.quiz button.ok{background:#d7f7e0;border-color:var(--c6)}
+.quiz button.no{background:#ffdcdc;border-color:var(--c8)}
+.quiz .exp{display:none;margin:8px 0 0;padding:8px 12px;background:#fff6cc;border-radius:10px;font-size:15px}
+.quiz.done .exp{display:block}
+details.lab{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:6px 18px;margin:16px 0;box-shadow:5px 5px 0 var(--ink)}
+details.lab summary{cursor:pointer;font-weight:800;font-size:18px;padding:8px 0}
+.chk{display:flex;align-items:center;gap:10px;background:#e6f9ec;border:2.5px solid var(--ink);border-radius:14px;padding:10px 16px;margin:22px 0;font-weight:700;cursor:pointer;user-select:none}
+.chk input{width:22px;height:22px;accent-color:var(--c6)}
+.chk.done{background:#baf0c9}
+
+footer{margin-top:60px;background:var(--ink);color:#d6dcff;padding:30px 0;font-size:15px}
+footer b{color:#ffe27a}
+footer a,footer a:visited,footer a:hover{color:#fff;font-weight:700}
+
+.errbox{background:#1a0f14;color:#ffb3b3;font-family:var(--mono);font-size:14px;padding:10px 14px;border-radius:10px;border:2px solid var(--c8);margin:10px 0;overflow-x:auto}
+
+/* ---------- impressão / PDF ---------- */
+@page{size:A4;margin:12mm 11mm}
+@media print{
+  html{font-size:13.2px}
+  body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  nav.top,.hint,.chk{display:none!important}
+  section.cap{break-before:page;padding-top:0}
+  header.capa{padding:40px 0 34px;break-after:page}
+  .box,table,.card,figure.anat,.flow,.quiz,details.lab,pre.term,tr{break-inside:avoid}
+  h3,h4{break-after:avoid}
+  .quiz .exp{display:block}
+  .quiz .exp:before{content:"Resposta: ";font-weight:800}
+  .quiz button{cursor:default}
+  pre.code{font-size:12.4px;line-height:2.15;overflow:visible;white-space:pre-wrap}
+  figure.full pre.code{line-height:1.5;font-size:12px}
+  figure.anat.full{break-inside:auto}
+  .mk:after{font-size:10px}
+  footer{break-before:avoid}
+}
+@media (max-width:760px){
+  ol.legend,.two{grid-template-columns:1fr}
+  header.capa h1{font-size:36px}
+}
+
+/* ---------- livecode do AT ---------- */
+.enun{background:#fff;border:2.5px solid var(--ink);border-radius:16px;padding:6px 20px 14px;margin:14px 0;box-shadow:5px 5px 0 var(--ink)}
+.enun h4{margin:14px 0 4px;font-size:14px;letter-spacing:.9px;text-transform:uppercase;color:var(--muted)}
+.enun ol{margin:6px 0 4px 22px;padding:0}
+.enun li{margin:8px 0}
+.btn-sol{display:inline-flex;align-items:center;gap:8px;font:800 17px var(--sans);background:var(--c1);color:#fff;border:2.5px solid var(--ink);border-radius:14px;padding:10px 22px;cursor:pointer;box-shadow:4px 4px 0 var(--ink);margin:12px 0 6px}
+.btn-sol:hover{transform:translate(-1px,-1px)}
+.btn-sol.open{background:var(--c6)}
+.sol{display:none;border-left:6px solid var(--c1);padding-left:18px;margin:10px 0 6px}
+.sol.open{display:block}
+p.onde b{font-family:var(--mono);font-size:.9em}
+.pill{display:inline-block;background:#fff;border:1.5px solid var(--ink);border-radius:99px;padding:0 10px;font-size:12.5px;font-weight:700;margin-right:4px}
+@media print{
+  .btn-sol{display:none!important}
+  .sol{display:block!important}
+  .enun{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<nav class="top">
+  <div class="wrap">
+    <a href="#c0">Início</a><a href="#ex1">1</a><a href="#ex2">2</a><a href="#ex3">3</a><a href="#ex4">4</a><a href="#ex5">5</a><a href="#ex6">6</a><a href="#ex7">7</a><a href="#ex8">8</a><a href="#ex9">9</a><a href="#ex10">10</a><a href="#ex11">11</a><a href="#ex12">12</a><a href="#ex13">13</a><a href="#cprog">Program.cs</a>
+    <span class="pct" id="pct">0% concluído</span>
+  </div>
+  <div id="prog"></div>
+</nav>
+
+<header class="capa">
+  <div class="wrap capa-grid" style="grid-template-columns:1fr">
+   <div class="capa-texto">
+    <span class="tag">DESENVOLVIMENTO BACK-END COM C# · PRÁTICA PARA O AT</span>
+    <h1>Ludoteca em <span>C#</span><br>13 exercícios para treinar o AT</h1>
+    <p>Os mesmos 13 tipos de exercício do AT, com outro assunto e a solução passo a passo explicada, com o código anotado em bolinhas coloridas.</p>
+    <p class="repo-link" style="font-size:16px;margin:0 0 16px">📦 Repositório no GitHub: <a href="https://github.com/turms-infnet/csharp-livecode-tri1-at-revisao" target="_blank" rel="noopener">github.com/turms-infnet/csharp-livecode-tri1-at-revisao</a></p>
+    <ol class="passos"><li><b>1</b>Ambiente</li><li><b>2</b>Tipos</li><li><b>3</b>Laços</li><li><b>4</b>Texto</li><li><b>5</b>Métodos</li><li><b>6</b>Classe</li><li><b>7</b>Subtipos</li><li><b>8</b>Polimorfismo</li><li><b>9</b>Exceções</li><li><b>10</b>Arrays</li><li><b>11</b>Coleções + JSON</li><li><b>12</b>Refatorar</li><li><b>13</b>Capstone</li></ol>
+    <div class="chips"><b>🎯 Formato do AT</b><b>👀 Solução escondida</b><b>🧩 Herança + Interface</b><b>⚡ Eventos e lambdas</b><b>💾 JSON</b></div>
+   </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<!-- ======================= CAPÍTULO 0 ======================= -->
+<section class="cap" id="c0">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c5)">0</div><h2>Como usar este livecode</h2></div>
+  <p class="lead">Treinar é a melhor forma de aprender. Aqui estão <b>13 exercícios do mesmo tipo dos 13 do AT</b>, com outro assunto: uma <b>ludoteca</b> que empresta jogos. Cada exercício tem o enunciado e, escondida, a solução passo a passo com o código explicado.</p>
+
+  <div class="box warn"><b class="t">Este NÃO é o AT</b><p>O AT tem outro domínio. Aqui você pratica <b>exatamente as mesmas habilidades</b> com outra história: se você fizer estes 13 exercícios com atenção, o AT será uma questão de trocar o assunto. Entender o caminho vale mais do que copiar o código.</p></div>
+
+  <h3>Como praticar cada exercício</h3>
+  <ol>
+    <li><b>Leia</b> o contexto e a tarefa com calma.</li>
+    <li><b>Tente sozinho</b> no Visual Studio, criando os arquivos na pasta do exercício.</li>
+    <li>Travou ou terminou? Clique em <b>👀 Mostrar como fazer</b> e compare com o passo a passo. Não se chateie se a sua resolução estiver diferente: se ela funciona, está tudo bem. Existem várias soluções para um mesmo problema e, com o tempo, você vai identificar a mais eficaz. Por ora, o importante é que você consiga resolver.</li>
+    <li>Marque <b>“Concluí”</b> no fim do exercício (o progresso fica salvo no seu navegador).</li>
+    <li>O professor também fará esse livecode com vocês nas próximas aulas, explicando novamente para deixar mais claro, mas tente fazer primeiro: a prática leva à perfeição e a repetição ajuda a memorizar os conceitos.</li>
+  </ol>
+
+  <h3>Preparar o projeto (uma vez só)</h3>
+  <ol>
+    <li>Crie um projeto <b>Aplicativo de Console</b> (C#) com <b>.NET 10</b> no Visual Studio.</li>
+    <li>Substitua o <code class="i">Program.cs</code> gerado pelo do modelo (o <code class="i">Program.cs</code> completo está no último capítulo).</li>
+    <li>Crie as pastas, <b>com exatamente estes nomes</b> (botão direito no projeto ➜ Adicionar ➜ Nova Pasta):</li>
+  </ol>
+  <pre class="term w">MeuProjeto
+├── Program.cs
+└── Resolucoes
+    ├── Exe01
+    ├── Exe02
+    ├── Exe03
+    ├── Exe04
+    ├── Exe05
+    ├── Exe06
+    ├── Exe07
+    ├── Exe08
+    ├── Exe09
+    ├── Exe10
+    ├── Exe11
+    ├── Exe12
+    └── Exe13</pre>
+  <div class="box warn"><b class="t">Namespace: o que o Visual Studio escreve</b><p>Ao criar uma classe dentro de uma pasta, o Visual Studio escreve <code class="i">namespace NomeDoProjeto.Resolucoes.Exe06;</code> no topo. Nos exemplos, o projeto se chama <code class="i">CsharpLivecodeTri1AtRevisao</code>; no seu, o começo será o nome do <b>seu</b> projeto. <b>Não apague essa linha:</b> é o “endereço” da classe. O <code class="i">Program.cs</code> encontra a classe por um <code class="i">using</code> com esse endereço, e o Visual Studio escreve o <code class="i">using</code> para você com <b>Ctrl+.</b>.</p></div>
+  <div class="box tip"><b class="t">Se aparecerem avisos amarelos de “nullable”</b><p>Projetos novos vêm com <code class="i">Nullable</code> ligado, e alguns códigos daqui (como <code class="i">string linha = Console.ReadLine();</code>) geram avisos CS8600. São só avisos: o programa roda. Para silenciá-los, troque <code class="i">&lt;Nullable&gt;enable&lt;/Nullable&gt;</code> por <code class="i">disable</code> no arquivo do projeto (<code class="i">.csproj</code>). O <code class="i">ImplicitUsings</code> fica ligado: <code class="i">System</code>, <code class="i">System.IO</code>, <code class="i">System.Collections.Generic</code> e <code class="i">System.Linq</code> já estão importados.</p></div>
+
+  <h3>A especificação do domínio: Ludoteca Dado &amp; Cia</h3>
+  <p>Uma ludoteca decidiu digitalizar o controle de empréstimos, hoje feito em um caderno no balcão, e contratou você para construir o sistema de linha de comando que a equipe vai usar no dia a dia.</p>
+  <table>
+    <tr><th>Elemento</th><th>Definição</th></tr>
+    <tr><td><b>Dois papéis de usuário</b></td><td><b>Bibliotecário</b> (papel operador: cadastra jogos e opera o sistema no dia a dia) e <b>Sócio</b> (usuário externo: pega jogos emprestados).</td></tr><tr><td><b>Entidade central</b></td><td><b>Jogo</b> (classe abstrata em PascalCase), com quatro atributos nesta ordem: <b>Titulo</b> (string), <b>Genero</b> (string, usado para agrupar: “Estratégia”, “Cartas”, “Cooperativo”), <b>AnoLancamento</b> (int) e <b>CodigoBarras</b> (string, identificador único com exatamente 13 caracteres numéricos).</td></tr><tr><td><b>Dois subtipos concretos</b></td><td><b>JogoDeTabuleiro</b> (localização física): atributo próprio <b>Prateleira</b> (string, corredor e posição, por exemplo “B-03”). <b>JogoDigital</b> (prazo de validade): atributo próprio <b>DataFimLicenca</b> (DateTime).</td></tr><tr><td><b>Regra de disponibilidade</b></td><td><b>JogoDeTabuleiro</b>: indisponível quando o exemplar da prateleira já está emprestado. <b>JogoDigital</b>: indisponível quando a licença já expirou ou o limite de 3 licenças simultâneas foi atingido.</td></tr><tr><td><b>Interface comportamental</b></td><td><b>IEmprestavel</b>, com o método de verificação <b>PodeEmprestar()</b>.</td></tr><tr><td><b>Exceção personalizada</b></td><td><b>JogoJaEmprestadoException</b>, lançada ao tentar emprestar um jogo que já está emprestado.</td></tr><tr><td><b>Conceito de atraso</b></td><td>O sócio devolve o jogo depois da data prevista; a penalidade é calculada em <b>dias de atraso</b>.</td></tr><tr><td><b>Três estados de disponibilidade</b></td><td>“Disponível”, “Emprestado” e “Reservado”.</td></tr><tr><td><b>Ação principal do sistema</b></td><td><b>emprestar</b>.</td></tr>
+  </table>
+  <p>Nesta etapa não há integração externa nem banco de dados: tudo roda localmente, com dados em memória durante a execução e, quando indicado, salvos em arquivo.</p>
+</section>
+
+<!-- ======================= EXERCÍCIO 1 ======================= -->
+<section class="cap" id="ex1">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c1)">1</div><h2>Exercício 1 · Ambiente e primeiro contato com o sistema</h2></div>
+  <div class="enun"><h4>Contexto</h4><p>Antes de qualquer funcionalidade, o sistema da ludoteca precisa rodar em qualquer computador das filiais. Os equipamentos usados pela operação são trocados com frequência e nem sempre têm o mesmo sistema operacional instalado.</p><h4>Tarefa</h4><ol>
+<li>Antes de codar, liste e explique brevemente, em um parágrafo curto, os componentes do ecossistema .NET envolvidos na execução de um programa C# (SDK, CLR, BCL) e como eles se relacionam no ciclo de vida de compilação e execução.</li>
+<li>Configure um projeto console novo com .NET SDK 10 e Visual Studio Community. Escreva um programa que imprime uma mensagem de boas-vindas junto com o sistema operacional e a versão do .NET em uso, usando <code class="i">Environment.OSVersion</code> e <code class="i">Environment.Version</code>. Compile e execute esse programa pelo .NET CLI (<code class="i">dotnet run</code>) e registre no relatório o comando usado e a saída obtida.</li>
+<li>Feche com um parágrafo técnico explicando, a partir do CLR e da compilação para IL, por que esse mesmo código funcionaria sem alterações em outro computador com um sistema operacional diferente.</li>
+</ol></div>
+  <div class="box think"><b class="t">Tente antes de ver a solução</b><p>Crie os arquivos em <code class="i">Resolucoes/Exe01</code> e chame o seu código dentro do método <code class="i">Exe01()</code> do <code class="i">Program.cs</code>. Só abra a solução para conferir ou se travar de verdade. É assim que o conhecimento fixa.</p></div>
+  <button class="btn-sol" data-target="sol1">👀 Mostrar como fazer</button>
+  <div class="sol" id="sol1">
+  <p class="onde">📁 Arquivos: <b>Exe01/Exercicio01.cs</b></p>
+  <h4 style="margin:22px 0 4px">Passo 1 · Quem faz o quê (o parágrafo do relatório)</h4>
+  <p>Pense em uma cozinha: o <b>SDK</b> é a oficina onde você prepara o prato, a <b>BCL</b> é a despensa com ingredientes prontos e o <b>CLR</b> é o fogão que cozinha de verdade na hora de servir.</p>
+  <table>
+<tr><th>Componente</th><th>O que é</th><th>Quando entra</th></tr>
+<tr><td><b>SDK</b></td><td>Kit de desenvolvimento: o <b>compilador</b> (C# ➜ IL), o comando <code>dotnet</code> e os modelos de projeto.</td><td>Ao criar, compilar e rodar com <code>dotnet run</code>.</td></tr>
+<tr><td><b>BCL</b></td><td>Biblioteca de classes base: <code>Console</code>, <code>Environment</code>, <code>File</code>, <code>List&lt;T&gt;</code>, <code>DateTime</code>... código pronto que você usa.</td><td>Você escreve usando ela; ela acompanha o programa.</td></tr>
+<tr><td><b>CLR</b></td><td>O <b>runtime</b>: carrega o IL, compila para código de máquina na hora (JIT) e cuida da memória (coletor de lixo).</td><td>Na execução.</td></tr>
+</table>
+  <div class="box tip"><b class="t">Exemplo de parágrafo (escreva o seu com suas palavras)</b><p>Para um programa C# rodar, o <b>SDK</b> compila o código-fonte para uma linguagem intermediária chamada <b>IL</b>, empacotada em um <code>.dll</code>. Na execução, o <b>CLR</b> carrega esse IL e o converte para código de máquina do computador atual (JIT). Durante o programa, o código usa a <b>BCL</b>, a biblioteca de classes base (<code>Console</code>, <code>List</code>, <code>File</code>...), que já vem pronta com o .NET.</p></div>
+  <h4 style="margin:22px 0 4px">Passo 2 · Criar o projeto e escrever o programa</h4>
+  <ol>
+<li>No Visual Studio: <i>Criar um novo projeto</i> ➜ <b>Aplicativo de Console</b> (C#) ➜ framework <b>.NET 10</b>.</li>
+<li>Copie para o projeto o <code>Program.cs</code> do modelo e crie as pastas <code>Resolucoes/Exe01</code> a <code>Exe13</code> (veja o capítulo “Como usar”).</li>
+<li>Crie o arquivo abaixo em <code>Resolucoes/Exe01</code> e chame <code>Exercicio01.Executar();</code> dentro do método <code>Exe01()</code> do <code>Program.cs</code>.</li>
+</ol>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe01/Exercicio01.cs">«1|namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe01;»
+
+«2|public class Exercicio01»
+{
+    «3|public static void Executar()»
+    {
+        Console.WriteLine("Bem-vindo à Ludoteca Dado & Cia!");
+        Console.WriteLine(«4|$"Sistema operacional: {Environment.OSVersion}"»);
+        Console.WriteLine($"Versão do .NET: {«5|Environment.Version»}");
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>namespace ...Exe01;</b> — o “endereço” da classe. O Visual Studio escreve isso sozinho a partir das pastas: <code class="i">NomeDoProjeto.Resolucoes.Exe01</code>. Só o final importa; o começo é o nome do <b>seu</b> projeto.</li>
+      <li data-k="2"><b>public class Exercicio01</b> — uma classe só para guardar este exercício. O <code class="i">Program.cs</code> vai apenas chamá-la.</li>
+      <li data-k="3"><b>public static void Executar()</b> — método <code class="i">static</code> (chamado direto pela classe, sem <code class="i">new</code>) e <code class="i">void</code> (não devolve nada).</li>
+      <li data-k="4"><b>$"...{ }"</b> — string interpolada: o que está dentro das chaves é calculado e colocado no texto. <code class="i">Environment.OSVersion</code> traz o sistema operacional.</li>
+      <li data-k="5"><b>Environment.Version</b> — a versão do .NET que está executando o programa.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 3 · Rodar pelo .NET CLI</h4>
+  <p>Abra o terminal na pasta do projeto (no Visual Studio: <i>Exibir ➜ Terminal</i>) e rode:</p>
+  <pre class="term">dotnet run
+
+Bem-vindo à Ludoteca Dado &amp; Cia!
+Sistema operacional: Microsoft Windows NT 10.0.26200.0
+Versão do .NET: 10.0.1</pre>
+  <p>Registre no relatório o <b>comando</b> (<code class="i">dotnet run</code>) e a <b>saída</b>. A sua vai variar conforme o seu computador, e é isso mesmo que o exercício quer mostrar.</p>
+  <h4 style="margin:22px 0 4px">Passo 4 · Por que funciona em outro sistema operacional?</h4>
+  <div class="box tip"><b class="t">Exemplo de parágrafo (escreva o seu com suas palavras)</b><p>O compilador do SDK não gera código de máquina de um sistema específico: gera <b>IL</b>, uma linguagem intermediária neutra. Cada computador tem o seu <b>CLR</b>, que traduz o IL para o código de máquina daquele processador e sistema (JIT) no momento da execução. Por isso o mesmo <code>.dll</code> roda no Windows, Linux ou macOS sem alterações, desde que o .NET esteja instalado. A BCL também existe para cada sistema com a mesma interface, então <code>Environment.OSVersion</code> funciona em todos, mudando só o resultado.</p></div>
+  <div class="box tip"><b class="t">Ligando no Program.cs</b><p>No método <code class="i">Exe01()</code> escreva <code class="i">Exercicio01.Executar();</code>. Se o Visual Studio não achar o nome, use <b>Ctrl+.</b> e aceite o <code class="i">using</code> sugerido.</p></div>
+  </div>
+  <label class="chk"><input type="checkbox" data-step="1"> Concluí o Exercício 1</label>
+</section>
+
+<!-- ======================= EXERCÍCIO 2 ======================= -->
+<section class="cap" id="ex2">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c2)">2</div><h2>Exercício 2 · Tipos primitivos em ação</h2></div>
+  <div class="enun"><h4>Contexto</h4><p>Antes de modelar o sistema completo, vale validar rapidamente como C# lida com alguns tipos de dados que você vai usar, como o atributo numérico do ano e o atributo de prazo da especificação.</p><h4>Tarefa</h4><p>Escreva um pequeno trecho de código (5 a 10 linhas) que calcule quantos dias se passaram entre duas datas simplificadas, representadas como valores inteiros, usando pelo menos dois tipos primitivos diferentes e pelo menos um operador aritmético e um relacional. Escreva um parágrafo curto explicando por que você escolheu cada tipo primitivo usado.</p></div>
+  <div class="box think"><b class="t">Tente antes de ver a solução</b><p>Crie os arquivos em <code class="i">Resolucoes/Exe02</code> e chame o seu código dentro do método <code class="i">Exe02()</code> do <code class="i">Program.cs</code>. Só abra a solução para conferir ou se travar de verdade. É assim que o conhecimento fixa.</p></div>
+  <button class="btn-sol" data-target="sol2">👀 Mostrar como fazer</button>
+  <div class="sol" id="sol2">
+  <p class="onde">📁 Arquivos: <b>Exe02/Exercicio02.cs</b></p>
+  <h4 style="margin:22px 0 4px">Passo 1 · Escolher as “datas” e os tipos</h4>
+  <p>“Data simplificada” aqui é só o <b>número do dia do ano</b>: o dia 40 é 9 de fevereiro, o 52 é 21 de fevereiro. Assim a conta de dias vira uma subtração de inteiros.</p>
+  <table>
+<tr><th>Dado</th><th>Tipo</th><th>Por quê</th></tr>
+<tr><td>dia do empréstimo e da devolução</td><td><code>int</code></td><td>número inteiro comum, serve para contar dias</td></tr>
+<tr><td>prazo de devolução (7 dias)</td><td><code>byte</code></td><td>vai de 0 a 255 e ocupa só 1 byte, suficiente para um prazo</td></tr>
+<tr><td>“atrasou?”</td><td><code>bool</code></td><td>a resposta só tem dois valores: sim ou não</td></tr>
+</table>
+  <h4 style="margin:22px 0 4px">Passo 2 · O código</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe02/Exercicio02.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe02;
+
+public class Exercicio02
+{
+    public static void Executar()
+    {
+        «1|int diaEmprestimo = 40;»
+        int diaDevolucao = 52;
+        «2|byte prazoEmDias = 7;»
+
+        int diasComOJogo = «3|diaDevolucao - diaEmprestimo»;
+        bool atrasou = diasComOJogo «4|>» prazoEmDias;
+
+        Console.WriteLine($"O jogo ficou {diasComOJogo} dias com o sócio.");
+        Console.WriteLine($"Devolveu com atraso? {«5|atrasou»}");
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>int</b> — tipo inteiro de 32 bits. É o tipo “padrão” para contar coisas. Aqui guarda o número do dia do ano.</li>
+      <li data-k="2"><b>byte</b> — inteiro pequeno (0 a 255). Um prazo de empréstimo nunca passa disso, então <code class="i">byte</code> basta.</li>
+      <li data-k="3"><b>-</b> — operador <b>aritmético</b> (subtração). Dias com o jogo = devolução menos empréstimo.</li>
+      <li data-k="4"><b>&gt;</b> — operador <b>relacional</b>: compara e devolve <code class="i">true</code> ou <code class="i">false</code>.</li>
+      <li data-k="5"><b>bool</b> — o resultado do relacional. Imprime <code class="i">True</code> ou <code class="i">False</code>.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+  <pre class="term">O jogo ficou 12 dias com o sócio.
+Devolveu com atraso? True</pre>
+  <h4 style="margin:22px 0 4px">Passo 3 · O parágrafo</h4>
+  <div class="box tip"><b class="t">Exemplo de parágrafo (escreva o seu com suas palavras)</b><p>Usei <code>int</code> para os dias do ano porque são números inteiros e a conta de dias é uma subtração simples. Usei <code>byte</code> para o prazo porque ele é pequeno (de 0 a 255) e gasta menos memória que um <code>int</code>. Usei <code>bool</code> para guardar se houve atraso, já que a resposta só pode ser verdadeira ou falsa. O operador <code>-</code> é aritmético e o <code>&gt;</code> é relacional.</p></div>
+  <div class="box tip"><b class="t">Ligando no Program.cs</b><p>No método <code class="i">Exe02()</code> escreva <code class="i">Exercicio02.Executar();</code>. Se o Visual Studio não achar o nome, use <b>Ctrl+.</b> e aceite o <code class="i">using</code> sugerido.</p></div>
+  </div>
+  <label class="chk"><input type="checkbox" data-step="2"> Concluí o Exercício 2</label>
+</section>
+
+<!-- ======================= EXERCÍCIO 3 ======================= -->
+<section class="cap" id="ex3">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c3)">3</div><h2>Exercício 3 · Operadores, condicionais e laços</h2></div>
+  <div class="enun"><h4>Contexto</h4><p>O maior problema do controle manual é calcular corretamente a multa por atraso. Ela varia conforme o conceito de atraso definido na especificação: quantos dias o atraso durou e se o sócio já atrasou antes.</p><h4>Tarefa</h4><p>Escreva um programa que lê o número de dias de atraso e a quantidade de atrasos anteriores do usuário externo, via <code class="i">Console.ReadLine()</code> convertido para <code class="i">int</code>. Calcule a penalidade com operadores aritméticos e relacionais: valor fixo por dia de atraso, dobrado quando o usuário já teve dois ou mais atrasos anteriores. Classifique o usuário em uma de três situações ("regular", "em alerta", "suspenso") com uma estrutura de decisão e use um laço para repetir o cálculo para vários usuários em sequência, até receber um valor sentinela. Inspecione as variáveis em pelo menos um cenário de teste com o debugger do Visual Studio.</p></div>
+  <div class="box think"><b class="t">Tente antes de ver a solução</b><p>Crie os arquivos em <code class="i">Resolucoes/Exe03</code> e chame o seu código dentro do método <code class="i">Exe03()</code> do <code class="i">Program.cs</code>. Só abra a solução para conferir ou se travar de verdade. É assim que o conhecimento fixa.</p></div>
+  <button class="btn-sol" data-target="sol3">👀 Mostrar como fazer</button>
+  <div class="sol" id="sol3">
+  <p class="onde">📁 Arquivos: <b>Exe03/Exercicio03.cs</b></p>
+  <h4 style="margin:22px 0 4px">Passo 1 · Planejar em português</h4>
+  <div class="flow">
+<div class="st a"><b>1 · Ler</b>dias de atraso<br>(-1 encerra)</div>
+<div class="st b"><b>2 · Ler</b>atrasos<br>anteriores</div>
+<div class="st c"><b>3 · Calcular</b>dias × valor fixo;<br>dobra se ≥ 2 atrasos</div>
+<div class="st d"><b>4 · Classificar</b>regular, em alerta<br>ou suspenso</div>
+</div>
+  <div class="box think"><b class="t">As regras que escolhemos</b><p>A especificação não diz os limites das três situações, então <b>você decide</b> e explica. Nesta solução: <b>0 dias de atraso ➜ regular</b>; atraso com <b>menos de 2</b> atrasos anteriores ➜ <b>em alerta</b>; atraso com <b>2 ou mais</b> anteriores ➜ <b>suspenso</b>. O valor fixo é R$ 2,50 por dia.</p></div>
+  <h4 style="margin:22px 0 4px">Passo 2 · O código</h4>
+  <figure class="anat full">
+<script type="text/x-code" data-file="Resolucoes/Exe03/Exercicio03.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe03;
+
+public class Exercicio03
+{
+    public static void Executar()
+    {
+        «1|double valorPorDia = 2.5;»
+
+        «2|while (true)»
+        {
+            Console.Write("Dias de atraso (-1 para encerrar): ");
+            int diasAtraso = «3|int.Parse(Console.ReadLine())»;
+            «4|if (diasAtraso == -1)»
+            {
+                break;
+            }
+
+            Console.Write("Atrasos anteriores do sócio: ");
+            int atrasosAnteriores = int.Parse(Console.ReadLine());
+
+            double multa = diasAtraso * valorPorDia;
+            «5|if (atrasosAnteriores >= 2)»
+            {
+                multa = multa * 2;
+            }
+
+            string situacao;
+            «6|if (diasAtraso == 0)»
+            {
+                situacao = "regular";
+            }
+            else if (atrasosAnteriores < 2)
+            {
+                situacao = "em alerta";
+            }
+            else
+            {
+                situacao = "suspenso";
+            }
+
+            Console.WriteLine($"Multa: R$ {multa:F2} | Situação: {situacao}");
+            Console.WriteLine();
+        }
+
+        Console.WriteLine("Fim do cálculo.");
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>double</b> — número com vírgula (ponto, no código). O valor fixo por dia fica numa variável, em vez de “solto” na conta: se mudar, muda em um lugar só.</li>
+      <li data-k="2"><b>while (true)</b> — laço que repete para sempre... até alguém executar o <code class="i">break</code>. Cada volta atende um sócio.</li>
+      <li data-k="3"><b>int.Parse(Console.ReadLine())</b> — <code class="i">ReadLine()</code> devolve texto; <code class="i">int.Parse</code> converte para número. Se digitar letra, o programa quebra (o Exercício 9 ensina a evitar isso).</li>
+      <li data-k="4"><b>sentinela</b> — o valor especial (<code class="i">-1</code>) que significa “acabou”. Quando aparece, o <code class="i">break</code> sai do laço.</li>
+      <li data-k="5"><b>&gt;=</b> — “maior ou igual”: relacional. Dobra a multa de quem já atrasou duas vezes ou mais.</li>
+      <li data-k="6"><b>if / else if / else</b> — a estrutura de decisão que escolhe uma das três situações. Só um dos blocos roda.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+  <pre class="term">Dias de atraso (-1 para encerrar): 3
+Atrasos anteriores do sócio: 0
+Multa: R$ 7,50 | Situação: em alerta
+
+Dias de atraso (-1 para encerrar): 5
+Atrasos anteriores do sócio: 2
+Multa: R$ 25,00 | Situação: suspenso
+
+Dias de atraso (-1 para encerrar): 0
+Atrasos anteriores do sócio: 0
+Multa: R$ 0,00 | Situação: regular
+
+Dias de atraso (-1 para encerrar): -1
+Fim do cálculo.</pre>
+  <p>Digitamos <code class="i">3</code> e <code class="i">0</code>, depois <code class="i">5</code> e <code class="i">2</code>, depois <code class="i">0</code> e <code class="i">0</code>, e por fim <code class="i">-1</code> para encerrar.</p>
+  <h4 style="margin:22px 0 4px">Passo 3 · Inspecionar com o debugger</h4>
+  <ol>
+<li>Clique na <b>margem cinza</b> à esquerda da linha <code>double multa = diasAtraso * valorPorDia;</code>. Aparece uma bolinha vermelha (breakpoint). Atalho: <b>F9</b>.</li>
+<li>Rode com <b>F5</b> (Depurar). Digite os dados no console, por exemplo <code>5</code> e <code>2</code>. O programa para na linha marcada.</li>
+<li>Olhe a janela <b>Locais</b> (ou <b>Autos</b>): <code>diasAtraso = 5</code>, <code>atrasosAnteriores = 2</code>. Passe o mouse sobre uma variável para ver o valor.</li>
+<li>Avance linha a linha com <b>F10</b> e veja <code>multa</code> mudar de <code>12.5</code> para <code>25</code> quando entra no <code>if</code>.</li>
+<li>Tire uma captura de tela da janela Locais para o relatório.</li>
+</ol>
+  <div class="box tip"><b class="t">Ligando no Program.cs</b><p>No método <code class="i">Exe03()</code> escreva <code class="i">Exercicio03.Executar();</code>. Se o Visual Studio não achar o nome, use <b>Ctrl+.</b> e aceite o <code class="i">using</code> sugerido.</p></div>
+  </div>
+  <label class="chk"><input type="checkbox" data-step="3"> Concluí o Exercício 3</label>
+</section>
+
+<!-- ======================= EXERCÍCIO 4 ======================= -->
+<section class="cap" id="ex4">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c4)">4</div><h2>Exercício 4 · Lendo os itens a partir de texto</h2></div>
+  <div class="enun"><h4>Contexto</h4><p>O bibliotecário já digitou o acervo atual em um bloco de notas, uma linha por jogo. Cada linha traz os quatro atributos da entidade central definidos na especificação, nessa ordem, separados por ponto e vírgula. Ele quer que o sistema leia esse texto e organize as informações antes de você modelar as classes propriamente ditas.</p><h4>Tarefa</h4><p>Escreva um programa que lê múltiplas linhas nesse formato, via <code class="i">Console.ReadLine()</code> em laço até uma linha vazia, e separa cada uma em suas quatro partes com <code class="i">string.Split(';')</code>. Para cada linha lida, imprima um resumo formatado por interpolação de strings com os quatro atributos. Trate o caso de uma linha vir com menos de quatro campos: imprima uma mensagem de erro específica sem interromper a leitura das linhas seguintes.</p></div>
+  <div class="box think"><b class="t">Tente antes de ver a solução</b><p>Crie os arquivos em <code class="i">Resolucoes/Exe04</code> e chame o seu código dentro do método <code class="i">Exe04()</code> do <code class="i">Program.cs</code>. Só abra a solução para conferir ou se travar de verdade. É assim que o conhecimento fixa.</p></div>
+  <button class="btn-sol" data-target="sol4">👀 Mostrar como fazer</button>
+  <div class="sol" id="sol4">
+  <p class="onde">📁 Arquivos: <b>Exe04/Exercicio04.cs</b></p>
+  <h4 style="margin:22px 0 4px">Passo 1 · A ideia</h4>
+  <div class="flow">
+<div class="st a"><b>Entrada</b><code>Catan;Estratégia;1995;7898357410015</code></div>
+<div class="st b"><b>Split(';')</b>separa em 4 partes</div>
+<div class="st c"><b>Vetor</b><code>partes[0]</code> a <code>partes[3]</code></div>
+<div class="st d"><b>Saída</b>resumo formatado</div>
+</div>
+  <h4 style="margin:22px 0 4px">Passo 2 · O código</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe04/Exercicio04.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe04;
+
+public class Exercicio04
+{
+    public static void Executar()
+    {
+        Console.WriteLine("Digite um jogo por linha (Titulo;Genero;Ano;Codigo). Linha vazia encerra.");
+
+        «1|string linha = Console.ReadLine();»
+        «2|while (!string.IsNullOrEmpty(linha))»
+        {
+            «3|string[] partes = linha.Split(';');»
+
+            «4|if (partes.Length < 4)»
+            {
+                Console.WriteLine($"Erro: a linha \"{linha}\" tem {partes.Length} campo(s), mas são necessários 4.");
+            }
+            else
+            {
+                Console.WriteLine($"Jogo: {«5|partes[0]»} | Gênero: {partes[1]} | Ano: {partes[2]} | Código: {partes[3]}");
+            }
+
+            «6|linha = Console.ReadLine();»
+        }
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>ReadLine()</b> — lê uma linha digitada. Lemos a <b>primeira</b> antes do laço.</li>
+      <li data-k="2"><b>IsNullOrEmpty</b> — verdadeiro se o texto é vazio (só apertou Enter) ou <code class="i">null</code>. O <code class="i">!</code> inverte: o laço continua enquanto a linha <b>não</b> está vazia.</li>
+      <li data-k="3"><b>Split(';')</b> — corta o texto em cada <code class="i">;</code> e devolve um <b>vetor</b> de textos (<code class="i">string[]</code>).</li>
+      <li data-k="4"><b>Length</b> — quantidade de partes. Se for menor que 4, a linha está incompleta: mostra o erro e <b>segue</b> para a próxima (não há <code class="i">break</code> nem exceção).</li>
+      <li data-k="5"><b>partes[0]</b> — o primeiro item do vetor (título). A posição começa em <b>0</b>.</li>
+      <li data-k="6"><b>ReadLine() de novo</b> — lê a próxima linha no <b>fim</b> de cada volta. Sem isso o laço nunca terminaria.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+  <pre class="term">Digite um jogo por linha (Titulo;Genero;Ano;Codigo). Linha vazia encerra.
+Catan;Estratégia;1995;7898357410015
+Jogo: Catan | Gênero: Estratégia | Ano: 1995 | Código: 7898357410015
+Dixit;Cartas;2008;7898357410022
+Jogo: Dixit | Gênero: Cartas | Ano: 2008 | Código: 7898357410022
+Pandemic;Cooperativo
+Erro: a linha "Pandemic;Cooperativo" tem 2 campo(s), mas são necessários 4.
+Carcassonne;Estratégia;2000;7898357410077
+Jogo: Carcassonne | Gênero: Estratégia | Ano: 2000 | Código: 7898357410077</pre>
+  <p>A terceira linha (<code class="i">Pandemic;Cooperativo</code>) só tem 2 campos, mas a leitura continua e a quarta linha é processada normalmente. Linha vazia encerra.</p>
+  <div class="box tip"><b class="t">Ligando no Program.cs</b><p>No método <code class="i">Exe04()</code> escreva <code class="i">Exercicio04.Executar();</code>. Se o Visual Studio não achar o nome, use <b>Ctrl+.</b> e aceite o <code class="i">using</code> sugerido.</p></div>
+  </div>
+  <label class="chk"><input type="checkbox" data-step="4"> Concluí o Exercício 4</label>
+</section>
+
+<!-- ======================= EXERCÍCIO 5 ======================= -->
+<section class="cap" id="ex5">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c5)">5</div><h2>Exercício 5 · Reorganizando em métodos reutilizáveis</h2></div>
+  <div class="enun"><h4>Contexto</h4><p>O código de leitura e formatação está todo dentro do <code class="i">Main</code> e começando a ficar difícil de testar e reaproveitar em outras partes do sistema.</p><h4>Tarefa</h4><p>Extraia a lógica de parsing de uma linha para um método <code class="i">ParsearLinha</code>, que recebe a string e devolve as quatro partes já separadas, por exemplo via uma tupla. Extraia também a lógica de formatação para um método <code class="i">FormatarResumo</code>, que recebe os dados já parseados e devolve a string formatada. Escreva uma sobrecarga de <code class="i">FormatarResumo</code> que aceita um parâmetro booleano adicional indicando se o resumo deve incluir o campo identificador único, e demonstre as duas versões em uso.</p></div>
+  <div class="box think"><b class="t">Tente antes de ver a solução</b><p>Crie os arquivos em <code class="i">Resolucoes/Exe05</code> e chame o seu código dentro do método <code class="i">Exe05()</code> do <code class="i">Program.cs</code>. Só abra a solução para conferir ou se travar de verdade. É assim que o conhecimento fixa.</p></div>
+  <button class="btn-sol" data-target="sol5">👀 Mostrar como fazer</button>
+  <div class="sol" id="sol5">
+  <p class="onde">📁 Arquivos: <b>Exe05/Exercicio05.cs</b></p>
+  <h4 style="margin:22px 0 4px">Passo 1 · O que sai do Exercício 4</h4>
+  <p>Quebramos o trabalho em peças pequenas: uma <b>lê e separa</b> (<code class="i">ParsearLinha</code>), outra <b>monta o texto</b> (<code class="i">FormatarResumo</code>). A sobrecarga é o <b>mesmo nome</b> com <b>parâmetros diferentes</b>: o C# escolhe a versão certa pelo que você passa.</p>
+  <div class="box tip"><b class="t">Sufixo na pasta Exe05</b><p>Este exercício é a refatoração do 4. Como as duas classes ficam em pastas (namespaces) diferentes, os nomes <code class="i">Exercicio04</code> e <code class="i">Exercicio05</code> já não se repetem. Se você reaproveitar nomes de classes, acrescente um sufixo como <code class="i">Refatorada</code>.</p></div>
+  <h4 style="margin:22px 0 4px">Passo 2 · O código</h4>
+  <figure class="anat full">
+<script type="text/x-code" data-file="Resolucoes/Exe05/Exercicio05.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe05;
+
+public class Exercicio05
+{
+    «1|private static (bool Valida, string Titulo, string Genero, string Ano, string Codigo) ParsearLinha(string linha)»
+    {
+        string[] partes = linha.Split(';');
+        if (partes.Length < 4)
+        {
+            return (false, "", "", "", "");
+        }
+
+        «2|return (true, partes[0], partes[1], partes[2], partes[3]);»
+    }
+
+    «3|private static string FormatarResumo(string titulo, string genero, string ano, string codigo)»
+    {
+        return FormatarResumo(titulo, genero, ano, codigo, false);
+    }
+
+    «4|private static string FormatarResumo(string titulo, string genero, string ano, string codigo, bool incluirCodigo)»
+    {
+        string resumo = $"{titulo} ({genero}, {ano})";
+        if (incluirCodigo)
+        {
+            resumo = resumo + $" - código {codigo}";
+        }
+        return resumo;
+    }
+
+    public static void Executar()
+    {
+        string[] linhas =
+        {
+            "Catan;Estratégia;1995;7898357410015",
+            "Dixit;Cartas;2008;7898357410022",
+            "Pandemic;Cooperativo"
+        };
+
+        foreach (string linha in linhas)
+        {
+            «5|var resultado = ParsearLinha(linha);»
+            if (!resultado.Valida)
+            {
+                Console.WriteLine($"Linha inválida: {linha}");
+                continue;
+            }
+
+            Console.WriteLine(FormatarResumo(resultado.Titulo, resultado.Genero, resultado.Ano, resultado.Codigo));
+            Console.WriteLine(FormatarResumo(resultado.Titulo, resultado.Genero, resultado.Ano, resultado.Codigo, true));
+        }
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>tupla de retorno</b> — um método pode devolver <b>vários valores</b> de uma vez, cada um com nome: <code class="i">Valida</code>, <code class="i">Titulo</code>... O primeiro diz se a linha tinha as 4 partes.</li>
+      <li data-k="2"><b>return (true, ...)</b> — monta a tupla na mesma ordem dos nomes declarados.</li>
+      <li data-k="3"><b>FormatarResumo (4 parâmetros)</b> — versão simples: <b>sem</b> o código. Ela só repassa para a outra versão com <code class="i">false</code>, assim a lógica fica escrita num lugar só.</li>
+      <li data-k="4"><b>sobrecarga com bool</b> — mesmo nome, um parâmetro a mais. Se <code class="i">incluirCodigo</code> for <code class="i">true</code>, acrescenta o código ao resumo.</li>
+      <li data-k="5"><b>var resultado</b> — guarda a tupla inteira. Depois usamos <code class="i">resultado.Valida</code>, <code class="i">resultado.Titulo</code>... como se fossem propriedades.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+  <pre class="term">Catan (Estratégia, 1995)
+Catan (Estratégia, 1995) - código 7898357410015
+Dixit (Cartas, 2008)
+Dixit (Cartas, 2008) - código 7898357410022
+Linha inválida: Pandemic;Cooperativo</pre>
+  <p>Para cada linha válida, as duas versões são mostradas em sequência: primeiro sem o código, depois com ele.</p>
+  <div class="box tip"><b class="t">Ligando no Program.cs</b><p>No método <code class="i">Exe05()</code> escreva <code class="i">Exercicio05.Executar();</code>. Se o Visual Studio não achar o nome, use <b>Ctrl+.</b> e aceite o <code class="i">using</code> sugerido.</p></div>
+  </div>
+  <label class="chk"><input type="checkbox" data-step="5"> Concluí o Exercício 5</label>
+</section>
+
+<!-- ======================= EXERCÍCIO 6 ======================= -->
+<section class="cap" id="ex6">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c6)">6</div><h2>Exercício 6 · Modelando os itens como objetos</h2></div>
+  <div class="enun"><h4>Contexto</h4><p>A operação quer que o sistema trate cada jogo como uma entidade própria, para que funcionalidades futuras (empréstimo, devolução, busca) trabalhem com objetos completos.</p><h4>Tarefa</h4><p>Defina a classe da entidade central definida na especificação, organizada em seu próprio namespace. Ela deve ter campos privados para os quatro atributos, expostos via propriedades: a propriedade do atributo numérico do ano precisa de um <code class="i">set</code> que rejeita anos futuros e preserva o valor anterior nesse caso. Adicione um construtor que recebe os quatro valores e uma sobrescrita de <code class="i">ToString()</code> que retorna uma representação legível do item.</p></div>
+  <div class="box think"><b class="t">Tente antes de ver a solução</b><p>Crie os arquivos em <code class="i">Resolucoes/Exe06</code> e chame o seu código dentro do método <code class="i">Exe06()</code> do <code class="i">Program.cs</code>. Só abra a solução para conferir ou se travar de verdade. É assim que o conhecimento fixa.</p></div>
+  <button class="btn-sol" data-target="sol6">👀 Mostrar como fazer</button>
+  <div class="sol" id="sol6">
+  <p class="onde">📁 Arquivos: <b>Exe06/Jogo.cs</b>, <b>Exe06/Exercicio06.cs</b></p>
+  <h4 style="margin:22px 0 4px">Passo 1 · A classe Jogo</h4>
+  <div class="box warn"><b class="t">Namespace: o que o Visual Studio escreve</b><p>Ao criar uma classe dentro de <code class="i">Resolucoes/Exe06</code>, o Visual Studio coloca <code class="i">namespace NomeDoProjeto.Resolucoes.Exe06;</code> no topo. Nos exemplos deste livecode o projeto se chama <code class="i">CsharpLivecodeTri1AtRevisao</code>; no seu, o <b>começo</b> será o nome do seu projeto. Não apague essa linha: ela é o “endereço” da classe, e é por ela que o <code class="i">Program.cs</code> a encontra (com um <code class="i">using</code>).</p></div>
+  <figure class="anat full">
+<script type="text/x-code" data-file="Resolucoes/Exe06/Jogo.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe06;
+
+public class Jogo
+{
+    «1|private string _titulo;»
+    private string _genero;
+    private int _anoLancamento;
+    private string _codigoBarras;
+
+    «2|public Jogo(string titulo, string genero, int anoLancamento, string codigoBarras)»
+    {
+        _titulo = titulo;
+        _genero = genero;
+        «3|AnoLancamento = anoLancamento;»
+        _codigoBarras = codigoBarras;
+    }
+
+    public string Titulo
+    {
+        get { return _titulo; }
+        set { _titulo = value; }
+    }
+
+    public string Genero
+    {
+        get { return _genero; }
+        set { _genero = value; }
+    }
+
+    public int AnoLancamento
+    {
+        get { return _anoLancamento; }
+        «4|set»
+        {
+            if (value <= DateTime.Now.Year)
+            {
+                _anoLancamento = value;
+            }
+        }
+    }
+
+    public string CodigoBarras
+    {
+        get { return _codigoBarras; }
+        set { _codigoBarras = value; }
+    }
+
+    «5|public override string ToString()»
+    {
+        return $"{_titulo} ({_genero}, {_anoLancamento}) - código {_codigoBarras}";
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>private string _titulo</b> — o <b>campo</b>: onde o dado de fato mora. <code class="i">private</code> = só a própria classe mexe nele. Por convenção começa com <code class="i">_</code>.</li>
+      <li data-k="2"><b>construtor</b> — método com o <b>mesmo nome da classe</b> e sem tipo de retorno. Recebe os quatro valores e prepara o objeto no <code class="i">new</code>.</li>
+      <li data-k="3"><b>AnoLancamento = anoLancamento</b> — no construtor passamos pela <b>propriedade</b> (e não direto pelo campo) para a validação do <code class="i">set</code> valer também na criação. Ano futuro ➜ o campo fica com o valor inicial (0).</li>
+      <li data-k="4"><b>set com regra</b> — <code class="i">value</code> é o que foi atribuído. Só se for menor ou igual ao ano atual o campo muda; se for futuro, <b>nada acontece</b> e o valor anterior é preservado.</li>
+      <li data-k="5"><b>override ToString()</b> — troca o texto padrão do objeto (o nome da classe) por uma frase legível. O <code class="i">Console.WriteLine(jogo)</code> chama isso sozinho.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 2 · Testar</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe06/Exercicio06.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe06;
+
+public class Exercicio06
+{
+    public static void Executar()
+    {
+        Jogo catan = new Jogo("Catan", "Estratégia", 1995, "7898357410015");
+        Console.WriteLine(catan);
+
+        «1|catan.AnoLancamento = 2999;»
+        Console.WriteLine($"Ano depois da tentativa: {catan.AnoLancamento}");
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>ano no futuro</b> — o <code class="i">set</code> rejeita e o valor anterior (1995) continua. Compare com a saída abaixo.</li>
+    </ol>
+  </figure>
+  <pre class="term">Catan (Estratégia, 1995) - código 7898357410015
+Ano depois da tentativa: 1995</pre>
+  <div class="box tip"><b class="t">Ligando no Program.cs</b><p>No método <code class="i">Exe06()</code> escreva <code class="i">Exercicio06.Executar();</code>. Se o Visual Studio não achar o nome, use <b>Ctrl+.</b> e aceite o <code class="i">using</code> sugerido.</p></div>
+  </div>
+  <label class="chk"><input type="checkbox" data-step="6"> Concluí o Exercício 6</label>
+</section>
+
+<!-- ======================= EXERCÍCIO 7 ======================= -->
+<section class="cap" id="ex7">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c7)">7</div><h2>Exercício 7 · Os dois subtipos</h2></div>
+  <div class="enun"><h4>Contexto</h4><p>Nem todo jogo se comporta da mesma forma. Os dois subtipos definidos na especificação têm atributos e regras próprias: um ligado a uma localização física, outro a um prazo de validade.</p><h4>Tarefa</h4><ol>
+<li>Transforme a classe da entidade central em uma classe <code class="i">abstract</code> e crie as duas subclasses definidas na especificação, cada uma com seu atributo próprio, inicializando os dados herdados via <code class="i">base(...)</code>. Declare na classe abstrata um método <code class="i">abstract</code> que descreve a disponibilidade do item, implementado de forma diferente em cada subclasse. Defina também a interface comportamental definida na especificação, com o método que verifica disponibilidade, implementada por ambas as subclasses conforme suas regras próprias.</li>
+<li>Escreva um método que recebe uma referência à entidade central (o tipo base) e precisa acessar o atributo próprio de um dos subtipos apenas quando o item realmente for desse subtipo. Use o operador <code class="i">is</code> com padrão para checar e converter numa única expressão, e escreva uma segunda versão do mesmo método usando o operador <code class="i">as</code> seguido de uma checagem de <code class="i">null</code>. Comente, em uma frase, quando cada uma das duas formas é mais legível.</li>
+</ol></div>
+  <div class="box think"><b class="t">Tente antes de ver a solução</b><p>Crie os arquivos em <code class="i">Resolucoes/Exe07</code> e chame o seu código dentro do método <code class="i">Exe07()</code> do <code class="i">Program.cs</code>. Só abra a solução para conferir ou se travar de verdade. É assim que o conhecimento fixa.</p></div>
+  <button class="btn-sol" data-target="sol7">👀 Mostrar como fazer</button>
+  <div class="sol" id="sol7">
+  <p class="onde">📁 Arquivos: <b>Exe07/IEmprestavel.cs</b>, <b>Exe07/Jogo.cs</b>, <b>Exe07/JogoDeTabuleiro.cs</b>, <b>Exe07/JogoDigital.cs</b>, <b>Exe07/Exercicio07.cs</b></p>
+  <div class="box tip"><b class="t">Onde ficam os arquivos</b><p>A classe do Exercício 6 continua rodando sozinha na pasta <code class="i">Exe06</code>. Aqui criamos a hierarquia <b>definitiva</b> na pasta <code class="i">Exe07</code>: todos os próximos exercícios vão usá-la com <code class="i">using</code>, sem copiar. A ordem dos arquivos é a em que o código compila: quem é usado vem antes de quem usa.</p></div>
+  <h4 style="margin:22px 0 4px">Passo 1 · A interface (o contrato)</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe07/IEmprestavel.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+public interface «1|IEmprestavel»
+{
+    «2|bool PodeEmprestar();»
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>interface</b> — um <b>contrato</b>: lista o que quem a assina promete ter. Por convenção o nome começa com <code class="i">I</code>.</li>
+      <li data-k="2"><b>sem corpo</b> — só a assinatura: devolve <code class="i">bool</code> e não diz <b>como</b>. Cada classe decide a sua regra.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 2 · A classe abstrata Jogo</h4>
+  <p>É a classe do Exercício 6 com duas mudanças: virou <code class="i">abstract</code> (não dá mais para fazer <code class="i">new Jogo(...)</code>) e ganhou os dois métodos abstratos.</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe07/Jogo.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+«1|public abstract class Jogo : IEmprestavel»
+{
+    private string _titulo;
+    private string _genero;
+    private int _anoLancamento;
+    private string _codigoBarras;
+
+    «2|protected Jogo(string titulo, string genero, int anoLancamento, string codigoBarras)»
+    {
+        _titulo = titulo;
+        _genero = genero;
+        AnoLancamento = anoLancamento;
+        _codigoBarras = codigoBarras;
+    }
+
+    public string Titulo { get { return _titulo; } set { _titulo = value; } }
+    public string Genero { get { return _genero; } set { _genero = value; } }
+    public int AnoLancamento
+    {
+        get { return _anoLancamento; }
+        set
+        {
+            if (value <= DateTime.Now.Year)
+            {
+                _anoLancamento = value;
+            }
+        }
+    }
+    public string CodigoBarras { get { return _codigoBarras; } set { _codigoBarras = value; } }
+
+    «3|public abstract bool PodeEmprestar();»
+    «4|public abstract string DescreverDisponibilidade();»
+
+    public override string ToString()
+    {
+        return $"{_titulo} ({_genero}, {_anoLancamento}) - código {_codigoBarras}";
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>abstract + : IEmprestavel</b> — classe que não pode ser instanciada, só herdada, e que assina o contrato. As filhas são obrigadas a cumpri-lo.</li>
+      <li data-k="2"><b>protected</b> — o construtor só pode ser chamado pelas classes filhas (via <code class="i">base(...)</code>). Ninguém de fora cria um “Jogo” genérico.</li>
+      <li data-k="3"><b>PodeEmprestar()</b> — a promessa da interface, repetida como <code class="i">abstract</code>: sem corpo aqui, cada filha escreve o seu com <code class="i">override</code>.</li>
+      <li data-k="4"><b>DescreverDisponibilidade()</b> — segundo método abstrato: devolve um texto explicando <b>por que</b> o jogo está (ou não) disponível.</li>
+    </ol>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 3 · Os dois subtipos</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe07/JogoDeTabuleiro.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+public class JogoDeTabuleiro : Jogo
+{
+    public JogoDeTabuleiro(string titulo, string genero, int anoLancamento, string codigoBarras, string prateleira)
+        «1|: base(titulo, genero, anoLancamento, codigoBarras)»
+    {
+        Prateleira = prateleira;
+    }
+
+    «2|public string Prateleira { get; set; }»
+    public bool Emprestado { get; set; }
+
+    «3|public override bool PodeEmprestar()»
+    {
+        return !Emprestado;
+    }
+
+    public override string DescreverDisponibilidade()
+    {
+        if (Emprestado)
+        {
+            return $"Emprestado (exemplar da prateleira {Prateleira} está fora)";
+        }
+        return $"Disponível na prateleira {Prateleira}";
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>: base(...)</b> — repassa os quatro dados comuns para o construtor da classe-mãe. O dado próprio (<code class="i">prateleira</code>) é tratado aqui.</li>
+      <li data-k="2"><b>Prateleira</b> — o atributo próprio: corredor e posição (por exemplo <code class="i">"B-03"</code>). <code class="i">{ get; set; }</code> é a propriedade automática.</li>
+      <li data-k="3"><b>override</b> — a regra deste subtipo: o jogo físico só pode sair se o exemplar <b>não estiver emprestado</b>.</li>
+    </ol>
+  </figure>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe07/JogoDigital.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+public class JogoDigital : Jogo
+{
+    «1|private const int LicencasMaximas = 3;»
+
+    public JogoDigital(string titulo, string genero, int anoLancamento, string codigoBarras, DateTime dataFimLicenca)
+        : base(titulo, genero, anoLancamento, codigoBarras)
+    {
+        DataFimLicenca = dataFimLicenca;
+    }
+
+    «2|public DateTime DataFimLicenca { get; set; }»
+    public int LicencasEmUso { get; set; }
+
+    public override bool PodeEmprestar()
+    {
+        bool licencaValida = DataFimLicenca >= DateTime.Today;
+        bool temLicencaLivre = LicencasEmUso < LicencasMaximas;
+        «3|return licencaValida && temLicencaLivre;»
+    }
+
+    public override string DescreverDisponibilidade()
+    {
+        if (DataFimLicenca < DateTime.Today)
+        {
+            return $"Indisponível (licença expirou em {DataFimLicenca:dd/MM/yyyy})";
+        }
+        if (LicencasEmUso >= LicencasMaximas)
+        {
+            return "Indisponível (todas as licenças em uso)";
+        }
+        return $"Disponível ({LicencasMaximas - LicencasEmUso} licença(s) livre(s))";
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>const</b> — valor fixo do programa: no máximo 3 licenças simultâneas. Constante não muda e por isso não precisa de <code class="i">set</code>.</li>
+      <li data-k="2"><b>DataFimLicenca</b> — o atributo próprio deste subtipo: o prazo de validade, do tipo <code class="i">DateTime</code>.</li>
+      <li data-k="3"><b>&amp;&amp;</b> — “E”: só pode emprestar se a licença <b>ainda vale</b> <b>e</b> sobra licença livre. É a regra de disponibilidade do enunciado.</li>
+    </ol>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 4 · is com padrão e as com null</h4>
+  <p>Às vezes você só tem um <code class="i">Jogo</code> na mão e precisa de algo que só existe no subtipo (a prateleira). Duas formas de perguntar “você é um <code class="i">JogoDeTabuleiro</code>?” e já converter:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe07/Exercicio07.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+public class Exercicio07
+{
+    // is com padrão: mais legível quando você só precisa do objeto convertido dentro do if.
+    private static void MostrarLocalComIs(Jogo jogo)
+    {
+        if («1|jogo is JogoDeTabuleiro tabuleiro»)
+        {
+            Console.WriteLine($"{jogo.Titulo} está na prateleira {tabuleiro.Prateleira}");
+        }
+        else
+        {
+            Console.WriteLine($"{jogo.Titulo} não tem prateleira (é digital)");
+        }
+    }
+
+    // as + null: mais legível quando o resultado vai ser guardado e usado em vários pontos, ou testado depois.
+    private static void MostrarLocalComAs(Jogo jogo)
+    {
+        JogoDeTabuleiro tabuleiro = «2|jogo as JogoDeTabuleiro»;
+        if («3|tabuleiro != null»)
+        {
+            Console.WriteLine($"{jogo.Titulo} está na prateleira {tabuleiro.Prateleira}");
+        }
+        else
+        {
+            Console.WriteLine($"{jogo.Titulo} não tem prateleira (é digital)");
+        }
+    }
+
+    public static void Executar()
+    {
+        Jogo catan = new JogoDeTabuleiro("Catan", "Estratégia", 1995, "7898357410015", "B-03");
+        Jogo hades = new JogoDigital("Hades", "Aventura", 2020, "7898357410053", DateTime.Today.AddDays(30));
+
+        MostrarLocalComIs(catan);
+        MostrarLocalComIs(hades);
+        MostrarLocalComAs(catan);
+        MostrarLocalComAs(hades);
+
+        Console.WriteLine(catan.DescreverDisponibilidade());
+        Console.WriteLine(hades.DescreverDisponibilidade());
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>is com padrão</b> — checa o tipo <b>e</b> já cria a variável convertida (<code class="i">tabuleiro</code>) numa expressão só. A variável só existe dentro do <code class="i">if</code>.</li>
+      <li data-k="2"><b>as</b> — tenta converter; se o jogo não for desse tipo, o resultado é <code class="i">null</code> (não dá erro).</li>
+      <li data-k="3"><b>!= null</b> — a checagem que o <code class="i">as</code> exige: só use <code class="i">tabuleiro</code> depois de confirmar que não é nulo.</li>
+    </ol>
+  </figure>
+  <pre class="term">Catan está na prateleira B-03
+Hades não tem prateleira (é digital)
+Catan está na prateleira B-03
+Hades não tem prateleira (é digital)
+Disponível na prateleira B-03
+Disponível (3 licença(s) livre(s))</pre>
+  <p>Note as duas últimas linhas: <code class="i">DescreverDisponibilidade()</code> foi chamado pela referência <code class="i">Jogo</code> e cada objeto respondeu do seu jeito. Isso é <b>polimorfismo</b>, que vamos explorar no Exercício 8.</p>
+  <div class="box tip"><b class="t">Ligando no Program.cs</b><p>No método <code class="i">Exe07()</code> escreva <code class="i">Exercicio07.Executar();</code>. Se o Visual Studio não achar o nome, use <b>Ctrl+.</b> e aceite o <code class="i">using</code> sugerido.</p></div>
+  </div>
+  <label class="chk"><input type="checkbox" data-step="7"> Concluí o Exercício 7</label>
+</section>
+
+<!-- ======================= EXERCÍCIO 8 ======================= -->
+<section class="cap" id="ex8">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c8)">8</div><h2>Exercício 8 · Uso sem verificar o tipo a cada vez</h2></div>
+  <div class="enun"><h4>Contexto</h4><p>O sistema processa dezenas de operações por dia, misturando os dois subtipos na mesma fila de atendimento. A operação não quer que o sistema precise verificar o tipo específico de cada jogo antes de decidir se ele pode ser emprestado.</p><h4>Tarefa</h4><ol>
+<li>Crie uma <code class="i">List</code> da entidade central com pelo menos dois itens de cada subtipo. Percorra-a chamando o método de disponibilidade e o método de descrição de cada item pela referência de tipo da entidade central, ou da interface, sem casts nem verificação explícita de tipo: é o polimorfismo fazendo o trabalho. Justifique por escrito, no relatório, por que usar uma interface além da herança foi a escolha de design adequada aqui, comparando com a alternativa de colocar tudo só na classe base.</li>
+<li>Declare um delegate <code class="i">Action&lt;T&gt;</code> chamado <code class="i">NotificarIndisponibilidade</code> e um evento baseado nele numa classe coordenadora da lista de itens, disparado sempre que o método de disponibilidade retornar falso para um item durante a percorrida da lista. Inscreva um método handler simples (por exemplo, que imprime um aviso no console com o identificador do item) a esse evento antes de percorrer a lista, e confirme no relatório que o handler foi chamado corretamente para cada item indisponível encontrado.</li>
+</ol></div>
+  <div class="box think"><b class="t">Tente antes de ver a solução</b><p>Crie os arquivos em <code class="i">Resolucoes/Exe08</code> e chame o seu código dentro do método <code class="i">Exe08()</code> do <code class="i">Program.cs</code>. Só abra a solução para conferir ou se travar de verdade. É assim que o conhecimento fixa.</p></div>
+  <button class="btn-sol" data-target="sol8">👀 Mostrar como fazer</button>
+  <div class="sol" id="sol8">
+  <p class="onde">📁 Arquivos: <b>Exe08/Ludoteca.cs</b>, <b>Exe08/Exercicio08.cs</b></p>
+  <h4 style="margin:22px 0 4px">Passo 1 · A classe coordenadora com o evento</h4>
+  <p>A <code class="i">Ludoteca</code> guarda a lista e, ao percorrê-la, <b>avisa</b> quem estiver interessado sempre que um jogo estiver indisponível. Ela não sabe quem vai ouvir o aviso: só dispara o evento.</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe08/Ludoteca.cs">// Veja: aqui usamos arquivos que estão na pasta Exe07 (Jogo, JogoDeTabuleiro, JogoDigital).
+// Não há problema nenhum nisso: basta o using. Se você precisar, faça o mesmo no seu AT.
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe08;
+
+public class Ludoteca
+{
+    «1|private List<Jogo> _jogos = new List<Jogo>();»
+
+    «2|public event Action<Jogo> NotificarIndisponibilidade;»
+
+    public void Adicionar(Jogo jogo)
+    {
+        _jogos.Add(jogo);
+    }
+
+    public void Percorrer()
+    {
+        foreach (Jogo jogo in _jogos)
+        {
+            Console.WriteLine($"{jogo.Titulo}: «3|{jogo.DescreverDisponibilidade()}»");
+
+            if («4|!jogo.PodeEmprestar()»)
+            {
+                if («5|NotificarIndisponibilidade != null»)
+                {
+                    NotificarIndisponibilidade(jogo);
+                }
+            }
+        }
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>List&lt;Jogo&gt;</b> — a lista guarda o <b>tipo base</b>: cabem jogos de tabuleiro e digitais juntos.</li>
+      <li data-k="2"><b>event Action&lt;Jogo&gt;</b> — o evento. <code class="i">Action&lt;Jogo&gt;</code> é um delegate: “qualquer método que receba um <code class="i">Jogo</code> e não devolva nada”. Quem quiser ser avisado se inscreve com <code class="i">+=</code>.</li>
+      <li data-k="3"><b>polimorfismo</b> — chamamos pela referência <code class="i">Jogo</code>, sem <code class="i">if</code> de tipo. Cada objeto executa a <b>sua</b> versão do método.</li>
+      <li data-k="4"><b>PodeEmprestar()</b> — o contrato da interface, também chamado pela referência base. <code class="i">!</code> = “não”.</li>
+      <li data-k="5"><b>!= null</b> — se ninguém se inscreveu, o evento é <code class="i">null</code> e chamá-lo daria erro. Só dispara quando há ouvintes.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 2 · Montar a lista, se inscrever e percorrer</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe08/Exercicio08.cs">using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe08;
+
+public class Exercicio08
+{
+    «1|private static void AvisarIndisponivel(Jogo jogo)»
+    {
+        Console.WriteLine($"   >> Aviso: o jogo de código {jogo.CodigoBarras} está indisponível!");
+    }
+
+    public static void Executar()
+    {
+        Ludoteca ludoteca = new Ludoteca();
+        «2|ludoteca.NotificarIndisponibilidade += AvisarIndisponivel;»
+
+        ludoteca.Adicionar(new JogoDeTabuleiro("Catan", "Estratégia", 1995, "7898357410015", "B-03"));
+
+        JogoDeTabuleiro dixit = new JogoDeTabuleiro("Dixit", "Cartas", 2008, "7898357410022", "A-01");
+        dixit.Emprestado = true;
+        ludoteca.Adicionar(dixit);
+
+        ludoteca.Adicionar(new JogoDigital("Hades", "Aventura", 2020, "7898357410053", DateTime.Today.AddDays(30)));
+        ludoteca.Adicionar(new JogoDigital("Doom Antigo", "Tiro", 1993, "7898357410060", «3|new DateTime(2020, 1, 15)»));
+
+        ludoteca.Percorrer();
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>handler</b> — um método comum com a <b>mesma assinatura</b> do delegate: recebe um <code class="i">Jogo</code> e devolve <code class="i">void</code>.</li>
+      <li data-k="2"><b>+=</b> — inscreve o handler no evento <b>antes</b> de percorrer a lista. Daqui em diante, cada disparo chama <code class="i">AvisarIndisponivel</code>.</li>
+      <li data-k="3"><b>data fixa no passado</b> — força uma licença expirada para termos um jogo digital indisponível no teste.</li>
+    </ol>
+  </figure>
+  <pre class="term">Catan: Disponível na prateleira B-03
+Dixit: Emprestado (exemplar da prateleira A-01 está fora)
+   &gt;&gt; Aviso: o jogo de código 7898357410022 está indisponível!
+Hades: Disponível (3 licença(s) livre(s))
+Doom Antigo: Indisponível (licença expirou em 15/01/2020)
+   &gt;&gt; Aviso: o jogo de código 7898357410060 está indisponível!</pre>
+  <p>O aviso aparece <b>duas vezes</b>: uma para o Dixit (emprestado) e uma para o Doom Antigo (licença expirada). Registre isso no relatório como confirmação.</p>
+  <h4 style="margin:22px 0 4px">Passo 3 · A justificativa (interface além da herança)</h4>
+  <div class="box tip"><b class="t">Exemplo de justificativa (escreva a sua com suas palavras)</b><p>A herança diz “o que o jogo <b>é</b>”; a interface diz “o que ele <b>sabe fazer</b>”. <code>IEmprestavel</code> é um contrato de comportamento: qualquer classe pode assiná-lo, mesmo que não seja um <code>Jogo</code>, como um futuro <code>Brinquedo</code> ou <code>Livro</code>. Se tudo ficasse só na classe base, só quem herda de <code>Jogo</code> poderia ser emprestado e o código que empresta teria de conhecer <code>Jogo</code>. Com a interface, o código depende só do contrato, e isso deixa o sistema mais flexível para crescer.</p></div>
+  <div class="box tip"><b class="t">Ligando no Program.cs</b><p>No método <code class="i">Exe08()</code> escreva <code class="i">Exercicio08.Executar();</code>. Se o Visual Studio não achar o nome, use <b>Ctrl+.</b> e aceite o <code class="i">using</code> sugerido.</p></div>
+  </div>
+  <label class="chk"><input type="checkbox" data-step="8"> Concluí o Exercício 8</label>
+</section>
+
+<!-- ======================= EXERCÍCIO 9 ======================= -->
+<section class="cap" id="ex9">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c1)">9</div><h2>Exercício 9 · Erros que não podem interromper a operação</h2></div>
+  <div class="enun"><h4>Contexto</h4><p>Um teste revelou um problema. Se um jogo já emprestado é solicitado de novo por engano, ou se um valor inválido é informado para o campo identificador único (o código de barras), o sistema trava. Isso é inaceitável durante a operação real.</p><h4>Tarefa</h4><p>Crie a exceção personalizada definida na especificação, lançada quando alguém tenta emprestar um jogo que já está emprestado, e trate-a no fluxo de empréstimo do item com um bloco <code class="i">try/catch/finally</code> que imprime uma mensagem clara ao operador sem interromper o programa. Para a validação do campo identificador único, conforme o formato definido na especificação, use o padrão <code class="i">TryXxx</code>, com um método de parâmetro <code class="i">out</code>, em vez de lançar uma exceção. Explique por escrito, em duas ou três frases, por que essa é a escolha mais apropriada para esse caso específico.</p></div>
+  <div class="box think"><b class="t">Tente antes de ver a solução</b><p>Crie os arquivos em <code class="i">Resolucoes/Exe09</code> e chame o seu código dentro do método <code class="i">Exe09()</code> do <code class="i">Program.cs</code>. Só abra a solução para conferir ou se travar de verdade. É assim que o conhecimento fixa.</p></div>
+  <button class="btn-sol" data-target="sol9">👀 Mostrar como fazer</button>
+  <div class="sol" id="sol9">
+  <p class="onde">📁 Arquivos: <b>Exe09/JogoJaEmprestadoException.cs</b>, <b>Exe09/ServicoEmprestimo.cs</b>, <b>Exe09/ValidadorCodigo.cs</b>, <b>Exe09/Exercicio09.cs</b></p>
+  <h4 style="margin:22px 0 4px">Passo 1 · A exceção personalizada</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe09/JogoJaEmprestadoException.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe09;
+
+public class JogoJaEmprestadoException «1|: Exception»
+{
+    public JogoJaEmprestadoException(string codigoBarras)
+        «2|: base($"O jogo de código {codigoBarras} já está emprestado.")»
+    {
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>: Exception</b> — toda exceção herda de <code class="i">Exception</code>. O nome termina em <code class="i">Exception</code> por convenção e descreve o problema.</li>
+      <li data-k="2"><b>base(mensagem)</b> — passa o texto de erro para a classe-mãe. É ele que aparece em <code class="i">ex.Message</code>. O corpo fica vazio porque não precisa de mais nada.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 2 · Quem lança a exceção</h4>
+  <p>O serviço confere se o jogo pode sair; se não pode, <b>lança</b> a exceção. Quem chamou decide o que fazer com ela.</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe09/ServicoEmprestimo.cs">// De novo: usamos arquivos da pasta Exe07 (Jogo, JogoDeTabuleiro, JogoDigital) só com o using.
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe09;
+
+public class ServicoEmprestimo
+{
+    public void Emprestar(Jogo jogo)
+    {
+        if (!jogo.PodeEmprestar())
+        {
+            «1|throw new JogoJaEmprestadoException(jogo.CodigoBarras);»
+        }
+
+        «2|if (jogo is JogoDeTabuleiro tabuleiro)»
+        {
+            tabuleiro.Emprestado = true;
+        }
+        else if (jogo is JogoDigital digital)
+        {
+            digital.LicencasEmUso++;
+        }
+
+        Console.WriteLine($"Empréstimo registrado: {jogo.Titulo}");
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>throw</b> — interrompe o método e “joga” a exceção para quem chamou. Nada abaixo dela roda.</li>
+      <li data-k="2"><b>marcar como emprestado</b> — cada subtipo guarda o estado de um jeito (um <code class="i">bool</code> ou um contador). Esta cadeia de <code class="i">if/is</code> funciona, mas é feia: no Exercício 12 vamos <b>refatorar</b>.</li>
+    </ol>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 3 · Validação com o padrão TryXxx</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe09/ValidadorCodigo.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe09;
+
+public static class ValidadorCodigo
+{
+    «1|public static bool TryValidarCodigo(string texto, out string codigoValido)»
+    {
+        «2|codigoValido = "";»
+
+        if (string.IsNullOrEmpty(texto) || «3|texto.Length != 13»)
+        {
+            return false;
+        }
+
+        foreach (char caractere in texto)
+        {
+            if (!«4|char.IsDigit(caractere)»)
+            {
+                return false;
+            }
+        }
+
+        codigoValido = texto;
+        return true;
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>TryXxx + out</b> — o padrão: devolve <code class="i">bool</code> (“deu certo?”) e entrega o resultado por um parâmetro <code class="i">out</code>. Igual ao <code class="i">int.TryParse</code>.</li>
+      <li data-k="2"><b>out precisa de valor</b> — o C# obriga a atribuir o parâmetro <code class="i">out</code> antes de qualquer <code class="i">return</code>. Começamos com vazio.</li>
+      <li data-k="3"><b>Length != 13</b> — o formato da especificação: exatamente 13 caracteres.</li>
+      <li data-k="4"><b>char.IsDigit</b> — verdadeiro se o caractere é um dígito. Qualquer letra reprova o código.</li>
+    </ol>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 4 · try / catch / finally</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe09/Exercicio09.cs">using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe09;
+
+public class Exercicio09
+{
+    public static void Executar()
+    {
+        ServicoEmprestimo servico = new ServicoEmprestimo();
+        JogoDeTabuleiro catan = new JogoDeTabuleiro("Catan", "Estratégia", 1995, "7898357410015", "B-03");
+
+        «1|try»
+        {
+            servico.Emprestar(catan);
+            servico.Emprestar(catan);
+        }
+        «2|catch (JogoJaEmprestadoException ex)»
+        {
+            Console.WriteLine($"Não foi possível emprestar: {ex.Message}");
+        }
+        «3|finally»
+        {
+            Console.WriteLine("Fim do atendimento deste sócio.");
+        }
+
+        string[] testes = { "7898357410015", "123", "78983574100AB" };
+        foreach (string teste in testes)
+        {
+            if («4|ValidadorCodigo.TryValidarCodigo(teste, out string codigo)»)
+            {
+                Console.WriteLine($"Código válido: {codigo}");
+            }
+            else
+            {
+                Console.WriteLine($"Código inválido: \"{teste}\"");
+            }
+        }
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>try</b> — o código que pode dar problema. Na segunda chamada do <code class="i">Emprestar</code> a exceção é lançada e o resto do bloco é abandonado.</li>
+      <li data-k="2"><b>catch (JogoJaEmprestadoException ex)</b> — captura <b>só esse tipo</b> de erro. <code class="i">ex.Message</code> é o texto que definimos na exceção. O programa continua depois.</li>
+      <li data-k="3"><b>finally</b> — roda <b>sempre</b>, com ou sem erro. Bom lugar para encerrar o atendimento ou fechar algo.</li>
+      <li data-k="4"><b>out string codigo</b> — declara a variável no próprio ponto da chamada e já a recebe preenchida.</li>
+    </ol>
+  </figure>
+  <pre class="term">Empréstimo registrado: Catan
+Não foi possível emprestar: O jogo de código 7898357410015 já está emprestado.
+Fim do atendimento deste sócio.
+Código válido: 7898357410015
+Código inválido: "123"
+Código inválido: "78983574100AB"</pre>
+  <h4 style="margin:22px 0 4px">Passo 5 · Por que TryXxx e não exceção?</h4>
+  <div class="box tip"><b class="t">Exemplo de explicação (escreva a sua com suas palavras)</b><p>Código inválido digitado pelo operador é uma situação <b>esperada</b> e frequente, não um erro raro. Lançar exceção para isso é mais lento e usa o mecanismo de erro como se fosse um <code>if</code>. Com <code>TryValidarCodigo</code> o chamador recebe um <code>bool</code> e decide na hora o que mostrar, sem <code>try/catch</code>. A exceção fica reservada para o que realmente quebra a regra do negócio, como emprestar um jogo já emprestado.</p></div>
+  <div class="box tip"><b class="t">Ligando no Program.cs</b><p>No método <code class="i">Exe09()</code> escreva <code class="i">Exercicio09.Executar();</code>. Se o Visual Studio não achar o nome, use <b>Ctrl+.</b> e aceite o <code class="i">using</code> sugerido.</p></div>
+  </div>
+  <label class="chk"><input type="checkbox" data-step="9"> Concluí o Exercício 9</label>
+</section>
+
+<!-- ======================= EXERCÍCIO 10 ======================= -->
+<section class="cap" id="ex10">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c2)">10</div><h2>Exercício 10 · Organizando o espaço físico com arrays</h2></div>
+  <div class="enun"><h4>Contexto</h4><p>A operação quer visualizar o espaço físico usado pelo subtipo com localização (os jogos de tabuleiro), organizado por corredor e posição, para localizar rapidamente um jogo.</p><h4>Tarefa</h4><p>Declare um array bidimensional representando o espaço físico do subtipo com localização, com corredores e posições. Preencha algumas posições com o identificador único de itens desse subtipo e deixe outras vazias. Escreva um método que busca um identificador na matriz inteira e retorna a posição onde foi encontrado, ou indica que não existe.</p></div>
+  <div class="box think"><b class="t">Tente antes de ver a solução</b><p>Crie os arquivos em <code class="i">Resolucoes/Exe10</code> e chame o seu código dentro do método <code class="i">Exe10()</code> do <code class="i">Program.cs</code>. Só abra a solução para conferir ou se travar de verdade. É assim que o conhecimento fixa.</p></div>
+  <button class="btn-sol" data-target="sol10">👀 Mostrar como fazer</button>
+  <div class="sol" id="sol10">
+  <p class="onde">📁 Arquivos: <b>Exe10/PlanoPrateleiras.cs</b>, <b>Exe10/Exercicio10.cs</b></p>
+  <h4 style="margin:22px 0 4px">Passo 1 · Pensar em linhas e colunas</h4>
+  <p>Uma matriz é uma tabela: o <b>primeiro</b> índice é a linha (o corredor) e o <b>segundo</b> é a coluna (a posição). <code class="i">new string[3, 4]</code> cria 3 corredores com 4 posições cada, todas <code class="i">null</code> (vazias) no começo.</p>
+  <table>
+<tr><th></th><th>posição 0</th><th>posição 1</th><th>posição 2</th><th>posição 3</th></tr>
+<tr><td><b>corredor 0</b></td><td>…015</td><td>—</td><td>…022</td><td>—</td></tr>
+<tr><td><b>corredor 1</b></td><td>—</td><td>…053</td><td>—</td><td>—</td></tr>
+<tr><td><b>corredor 2</b></td><td>—</td><td>—</td><td>—</td><td>…046</td></tr>
+</table>
+  <h4 style="margin:22px 0 4px">Passo 2 · A classe com a matriz</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe10/PlanoPrateleiras.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe10;
+
+public class PlanoPrateleiras
+{
+    «1|private string[,] _prateleiras = new string[3, 4];»
+
+    public void Guardar(int corredor, int posicao, string codigoBarras)
+    {
+        _prateleiras[corredor, posicao] = codigoBarras;
+    }
+
+    public void Exibir()
+    {
+        for (int corredor = 0; corredor < «2|_prateleiras.GetLength(0)»; corredor++)
+        {
+            string linha = $"Corredor {corredor + 1}: ";
+            for (int posicao = 0; posicao < «3|_prateleiras.GetLength(1)»; posicao++)
+            {
+                string codigo = _prateleiras[corredor, posicao];
+                if (codigo == null)
+                {
+                    codigo = "(vazio)";
+                }
+                linha = linha + $"[{codigo}] ";
+            }
+            Console.WriteLine(linha);
+        }
+    }
+
+    «4|public string Buscar(string codigoBarras)»
+    {
+        for (int corredor = 0; corredor < _prateleiras.GetLength(0); corredor++)
+        {
+            for (int posicao = 0; posicao < _prateleiras.GetLength(1); posicao++)
+            {
+                if (_prateleiras[corredor, posicao] == codigoBarras)
+                {
+                    «5|return $"corredor {corredor + 1}, posição {posicao + 1}";»
+                }
+            }
+        }
+
+        return "não existe na matriz";
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>string[,]</b> — array bidimensional: <b>uma</b> vírgula dentro dos colchetes = duas dimensões. <code class="i">[3, 4]</code> = 3 linhas × 4 colunas.</li>
+      <li data-k="2"><b>GetLength(0)</b> — quantas posições a <b>1ª dimensão</b> tem (3 corredores). Usar isso em vez do número 3 evita erro se a matriz mudar de tamanho.</li>
+      <li data-k="3"><b>GetLength(1)</b> — o tamanho da <b>2ª dimensão</b> (4 posições). Um <code class="i">for</code> dentro do outro percorre a tabela inteira.</li>
+      <li data-k="4"><b>Buscar</b> — percorre célula por célula comparando com o código procurado.</li>
+      <li data-k="5"><b>return dentro do laço</b> — achou? Devolve a posição e encerra o método na hora. Somamos 1 para mostrar “corredor 1” em vez de “corredor 0”. Se o laço terminar sem achar, cai no “não existe”.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 3 · Preencher e buscar</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe10/Exercicio10.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe10;
+
+public class Exercicio10
+{
+    public static void Executar()
+    {
+        PlanoPrateleiras plano = new PlanoPrateleiras();
+        «1|plano.Guardar(0, 0, "7898357410015");»
+        plano.Guardar(0, 2, "7898357410022");
+        plano.Guardar(1, 1, "7898357410053");
+        plano.Guardar(2, 3, "7898357410046");
+
+        plano.Exibir();
+
+        Console.WriteLine($"Código ...053: {plano.Buscar("7898357410053")}");
+        Console.WriteLine($"Código 0000000000000: {plano.Buscar("0000000000000")}");
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>Guardar(corredor, posição, código)</b> — as posições que não preenchemos continuam <code class="i">null</code>, e o <code class="i">Exibir</code> as mostra como “(vazio)”.</li>
+    </ol>
+  </figure>
+  <pre class="term">Corredor 1: [7898357410015] [(vazio)] [7898357410022] [(vazio)] 
+Corredor 2: [(vazio)] [7898357410053] [(vazio)] [(vazio)] 
+Corredor 3: [(vazio)] [(vazio)] [(vazio)] [7898357410046] 
+Código ...053: corredor 2, posição 2
+Código 0000000000000: não existe na matriz</pre>
+  <div class="box tip"><b class="t">Ligando no Program.cs</b><p>No método <code class="i">Exe10()</code> escreva <code class="i">Exercicio10.Executar();</code>. Se o Visual Studio não achar o nome, use <b>Ctrl+.</b> e aceite o <code class="i">using</code> sugerido.</p></div>
+  </div>
+  <label class="chk"><input type="checkbox" data-step="10"> Concluí o Exercício 10</label>
+</section>
+
+<!-- ======================= EXERCÍCIO 11 ======================= -->
+<section class="cap" id="ex11">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c3)">11</div><h2>Exercício 11 · Coleções, persistência, records e pattern matching do conjunto completo</h2></div>
+  <div class="enun"><h4>Contexto</h4><p>O acervo cresceu. A operação quer salvar e recarregar os dados entre uma sessão e outra, e também consultar rapidamente quantos jogos existem para cada valor do atributo textual secundário (o gênero).</p><h4>Tarefa</h4><ol>
+<li>Use um <code class="i">Dictionary&lt;string, List&lt;T&gt;&gt;</code>, onde T é a entidade central, para agrupar os itens pelo atributo textual secundário definido na especificação. Percorrendo o dicionário com <code class="i">foreach</code>, responda por escrito quantos itens existem para cada valor desse atributo e qual valor concentra mais itens.</li>
+<li>Serialize o conjunto completo de itens em um arquivo JSON usando <code class="i">JsonSerializer</code>, com <code class="i">using</code> garantindo o descarte correto do stream. Escreva um segundo programa, ou modo, que lê esse arquivo de volta e reconstrói a lista em memória.</li>
+<li>Modele o resultado de uma consulta de disponibilidade como um <code class="i">record</code> imutável, contendo os três estados de disponibilidade definidos na especificação. Use-o como retorno de um método de busca pelo campo identificador único, e reescreva a lógica que decide a mensagem de disponibilidade com um <code class="i">switch</code> de pattern matching sobre esse record, em vez de uma cadeia de <code class="i">if/else</code>.</li>
+<li>Escreva uma expressão lambda armazenada numa variável do tipo <code class="i">Func&lt;T, bool&gt;</code> (onde T é a entidade central) que filtra os itens de um valor específico do atributo textual secundário, e outra lambda do tipo <code class="i">Action&lt;T&gt;</code> que imprime um resumo customizado de cada item filtrado. Use <code class="i">List.Sort</code> com uma terceira lambda para ordenar os itens filtrados pelo atributo numérico antes de aplicar a <code class="i">Action</code>.</li>
+</ol></div>
+  <div class="box think"><b class="t">Tente antes de ver a solução</b><p>Crie os arquivos em <code class="i">Resolucoes/Exe11</code> e chame o seu código dentro do método <code class="i">Exe11()</code> do <code class="i">Program.cs</code>. Só abra a solução para conferir ou se travar de verdade. É assim que o conhecimento fixa.</p></div>
+  <button class="btn-sol" data-target="sol11">👀 Mostrar como fazer</button>
+  <div class="sol" id="sol11">
+  <p class="onde">📁 Arquivos: <b>Exe11/AcervoDeExemplo.cs</b>, <b>Exe11/AgrupadorDeJogos.cs</b>, <b>Exe11/DadosLudoteca.cs</b>, <b>Exe11/ArquivoJogos.cs</b>, <b>Exe11/ResultadoDisponibilidade.cs</b>, <b>Exe11/ConsultaJogos.cs</b>, <b>Exe11/Exercicio11.cs</b></p>
+  <div class="box tip"><b class="t">Ordem dos arquivos</b><p>Este exercício usa a hierarquia do Exercício 7. Criamos as peças pequenas primeiro e o <code class="i">Exercicio11</code> por último, porque ele chama todas elas.</p></div>
+  <h4 style="margin:22px 0 4px">Passo 1 · Um acervo de exemplo</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe11/AcervoDeExemplo.cs">// Mais uma vez: a hierarquia Jogo mora na pasta Exe07 e entra aqui com o using.
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe11;
+
+public static class AcervoDeExemplo
+{
+    public static List<Jogo> CriarJogos()
+    {
+        List<Jogo> jogos = new List<Jogo>();
+        jogos.Add(new JogoDeTabuleiro("Catan", "Estratégia", 1995, "7898357410015", "B-03"));
+        jogos.Add(new JogoDeTabuleiro("Dixit", "Cartas", 2008, "7898357410022", "A-01"));
+        jogos.Add(new JogoDeTabuleiro("Pandemic", "Cooperativo", 2008, "7898357410039", "C-02"));
+        jogos.Add(new JogoDigital("Civilization VI", "Estratégia", 2016, "7898357410046", DateTime.Today.AddDays(90)));
+        jogos.Add(new JogoDigital("Hades", "Aventura", 2020, "7898357410053", DateTime.Today.AddDays(30)));
+        return jogos;
+    }
+}</script>
+  </figure>
+  <p>Cinco jogos de exemplo: três de tabuleiro e dois digitais, com dois gêneros repetidos (Estratégia aparece duas vezes).</p>
+  <h4 style="margin:22px 0 4px">Passo 2 · Agrupar por gênero (item 1)</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe11/AgrupadorDeJogos.cs">using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe11;
+
+public static class AgrupadorDeJogos
+{
+    public static «1|Dictionary<string, List<Jogo>>» Agrupar(List<Jogo> jogos)
+    {
+        Dictionary<string, List<Jogo>> porGenero = new Dictionary<string, List<Jogo>>();
+
+        foreach (Jogo jogo in jogos)
+        {
+            «2|if (!porGenero.ContainsKey(jogo.Genero))»
+            {
+                porGenero[jogo.Genero] = new List<Jogo>();
+            }
+            «3|porGenero[jogo.Genero].Add(jogo);»
+        }
+
+        return porGenero;
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>Dictionary&lt;string, List&lt;Jogo&gt;&gt;</b> — chave = o gênero (texto); valor = a lista dos jogos daquele gênero.</li>
+      <li data-k="2"><b>ContainsKey</b> — a primeira vez que um gênero aparece, ainda não existe lista para ele: criamos uma lista vazia.</li>
+      <li data-k="3"><b>Add</b> — pega a lista do gênero e coloca o jogo nela.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 3 · Salvar e carregar em JSON (item 2)</h4>
+  <div class="box think"><b class="t">Por que duas listas?</b><p>O <code class="i">JsonSerializer.Deserialize</code> precisa de um <b>tipo concreto</b>: ele não sabe criar um <code class="i">Jogo</code> (abstrato). Por isso a classe de dados guarda <b>uma lista de cada subtipo</b>. Também precisa de <b>propriedades públicas com <code class="i">set</code></b> e de um construtor cujos parâmetros tenham os nomes das propriedades, e é por isso que escrevemos <code class="i">titulo</code>, <code class="i">genero</code>... iguais a <code class="i">Titulo</code>, <code class="i">Genero</code>... no Exercício 7.</p></div>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe11/DadosLudoteca.cs">using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe11;
+
+public class DadosLudoteca
+{
+    «1|public List<JogoDeTabuleiro> Tabuleiros { get; set; } = new List<JogoDeTabuleiro>();»
+    public List<JogoDigital> Digitais { get; set; } = new List<JogoDigital>();
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>duas listas concretas</b> — o JSON terá dois blocos, <code class="i">Tabuleiros</code> e <code class="i">Digitais</code>. Cada elemento é de um tipo que o serializador sabe criar.</li>
+    </ol>
+  </figure>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe11/ArquivoJogos.cs">using System.Text.Json;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe11;
+
+public static class ArquivoJogos
+{
+    public static void Salvar(List<Jogo> jogos, string caminho)
+    {
+        DadosLudoteca dados = new DadosLudoteca();
+        foreach (Jogo jogo in jogos)
+        {
+            «1|if (jogo is JogoDeTabuleiro tabuleiro)»
+            {
+                dados.Tabuleiros.Add(tabuleiro);
+            }
+            else if (jogo is JogoDigital digital)
+            {
+                dados.Digitais.Add(digital);
+            }
+        }
+
+        JsonSerializerOptions opcoes = new JsonSerializerOptions { WriteIndented = true };
+        «2|using (FileStream stream = File.Create(caminho))»
+        {
+            «3|JsonSerializer.Serialize(stream, dados, opcoes);»
+        }
+    }
+
+    public static List<Jogo> Carregar(string caminho)
+    {
+        using (FileStream stream = File.OpenRead(caminho))
+        {
+            DadosLudoteca dados = «4|JsonSerializer.Deserialize<DadosLudoteca>(stream)»;
+
+            List<Jogo> jogos = new List<Jogo>();
+            jogos.AddRange(dados.Tabuleiros);
+            jogos.AddRange(dados.Digitais);
+            return jogos;
+        }
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>separar por subtipo</b> — a lista mista é dividida nas duas listas da classe de dados.</li>
+      <li data-k="2"><b>using (...) { }</b> — abre o arquivo e <b>fecha sozinho</b> ao sair das chaves, mesmo se der erro. É o “descarte correto do stream” do enunciado.</li>
+      <li data-k="3"><b>Serialize</b> — grava os objetos como texto JSON direto no arquivo. <code class="i">WriteIndented</code> deixa o JSON legível, com quebras de linha.</li>
+      <li data-k="4"><b>Deserialize&lt;T&gt;</b> — lê o JSON e reconstrói os objetos. Depois juntamos as duas listas de volta numa só (<code class="i">AddRange</code>).</li>
+    </ol>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 4 · O record e o switch de pattern matching (item 3)</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe11/ResultadoDisponibilidade.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe11;
+
+public record «1|ResultadoDisponibilidade»(string Titulo, «2|string Estado»);</script>
+    <ol class="legend">
+      <li data-k="1"><b>record</b> — um tipo de dados <b>imutável</b>: nasce com os valores e não muda mais. Uma linha define as propriedades e o construtor.</li>
+      <li data-k="2"><b>Estado</b> — um dos três estados da especificação: <code class="i">"Disponível"</code>, <code class="i">"Emprestado"</code> ou <code class="i">"Reservado"</code>.</li>
+    </ol>
+  </figure>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe11/ConsultaJogos.cs">using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe11;
+
+public static class ConsultaJogos
+{
+    «1|public static ResultadoDisponibilidade BuscarPorCodigo(List<Jogo> jogos, string codigoBarras)»
+    {
+        foreach (Jogo jogo in jogos)
+        {
+            if (jogo.CodigoBarras == codigoBarras)
+            {
+                string estado;
+                if (jogo.PodeEmprestar())
+                {
+                    estado = "Disponível";
+                }
+                else
+                {
+                    estado = "Emprestado";
+                }
+                return new ResultadoDisponibilidade(jogo.Titulo, estado);
+            }
+        }
+
+        return null;
+    }
+
+    public static string DescreverMensagem(ResultadoDisponibilidade resultado)
+    {
+        «2|return resultado switch»
+        {
+            «3|null» => "Código não encontrado.",
+            «4|{ Estado: "Disponível" }» => $"{resultado.Titulo} está disponível para empréstimo.",
+            { Estado: "Emprestado" } => $"{resultado.Titulo} está emprestado, volte mais tarde.",
+            { Estado: "Reservado" } => $"{resultado.Titulo} está reservado para outro sócio.",
+            «5|_» => "Estado desconhecido."
+        };
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>busca linear</b> — percorre a lista até achar o código. Devolve o <b>record</b>, e <code class="i">null</code> se não achar.</li>
+      <li data-k="2"><b>switch expression</b> — devolve um valor conforme o padrão que casar. Substitui a cadeia de <code class="i">if/else</code>.</li>
+      <li data-k="3"><b>null</b> — padrão que casa quando a busca não achou nada.</li>
+      <li data-k="4"><b>{ Estado: "Disponível" }</b> — padrão de propriedade: casa com qualquer resultado cujo <code class="i">Estado</code> seja esse texto.</li>
+      <li data-k="5"><b>_</b> — o “descarte”: casa com qualquer outra coisa. Fecha o switch.</li>
+    </ol>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 5 · Juntando tudo, com lambdas (item 4)</h4>
+  <figure class="anat full">
+<script type="text/x-code" data-file="Resolucoes/Exe11/Exercicio11.cs">using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe11;
+
+public class Exercicio11
+{
+    private static void DemonstrarAgrupamento(List<Jogo> jogos)
+    {
+        Dictionary<string, List<Jogo>> porGenero = AgrupadorDeJogos.Agrupar(jogos);
+
+        string generoMaisComum = "";
+        int maiorQuantidade = 0;
+        «1|foreach (KeyValuePair<string, List<Jogo>> par in porGenero)»
+        {
+            Console.WriteLine($"{par.Key}: {par.Value.Count} jogo(s)");
+            if (par.Value.Count > maiorQuantidade)
+            {
+                maiorQuantidade = par.Value.Count;
+                generoMaisComum = par.Key;
+            }
+        }
+        Console.WriteLine($"Gênero com mais jogos: {generoMaisComum}");
+    }
+
+    private static void DemonstrarJson(List<Jogo> jogos)
+    {
+        string pasta = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "arquivos");
+        if (!Directory.Exists(pasta))
+        {
+            Directory.CreateDirectory(pasta);
+        }
+        string caminho = Path.Combine(pasta, "jogos.json");
+
+        ArquivoJogos.Salvar(jogos, caminho);
+        List<Jogo> recarregados = ArquivoJogos.Carregar(caminho);
+        Console.WriteLine($"Jogos salvos: {jogos.Count} | recarregados: {recarregados.Count}");
+        Console.WriteLine(recarregados[0]);
+    }
+
+    private static void DemonstrarRecord(List<Jogo> jogos)
+    {
+        if (jogos[1] is JogoDeTabuleiro dixit)
+        {
+            dixit.Emprestado = true;
+        }
+
+        Console.WriteLine(ConsultaJogos.DescreverMensagem(ConsultaJogos.BuscarPorCodigo(jogos, "7898357410015")));
+        Console.WriteLine(ConsultaJogos.DescreverMensagem(ConsultaJogos.BuscarPorCodigo(jogos, "7898357410022")));
+        Console.WriteLine(ConsultaJogos.DescreverMensagem(ConsultaJogos.BuscarPorCodigo(jogos, "0000000000000")));
+        Console.WriteLine(ConsultaJogos.DescreverMensagem(new ResultadoDisponibilidade("Pandemic", "Reservado")));
+    }
+
+    private static void DemonstrarLambdas(List<Jogo> jogos)
+    {
+        «2|Func<Jogo, bool> ehEstrategia = jogo => jogo.Genero == "Estratégia";»
+        «3|Action<Jogo> imprimirResumo = jogo => Console.WriteLine($"  {jogo.Titulo} ({jogo.AnoLancamento})");»
+
+        List<Jogo> filtrados = new List<Jogo>();
+        foreach (Jogo jogo in jogos)
+        {
+            if (ehEstrategia(jogo))
+            {
+                filtrados.Add(jogo);
+            }
+        }
+
+        «4|filtrados.Sort((a, b) => a.AnoLancamento.CompareTo(b.AnoLancamento));»
+
+        foreach (Jogo jogo in filtrados)
+        {
+            imprimirResumo(jogo);
+        }
+    }
+
+    public static void Executar()
+    {
+        List<Jogo> jogos = AcervoDeExemplo.CriarJogos();
+
+        Console.WriteLine("--- 1. Agrupar por gênero ---");
+        DemonstrarAgrupamento(jogos);
+        Console.WriteLine("--- 2. JSON ---");
+        DemonstrarJson(jogos);
+        Console.WriteLine("--- 3. record + switch ---");
+        DemonstrarRecord(jogos);
+        Console.WriteLine("--- 4. Lambdas ---");
+        DemonstrarLambdas(jogos);
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>KeyValuePair</b> — cada volta do <code class="i">foreach</code> traz um par: <code class="i">Key</code> (o gênero) e <code class="i">Value</code> (a lista). <code class="i">Count</code> diz quantos jogos há nela, e guardamos o maior.</li>
+      <li data-k="2"><b>Func&lt;Jogo, bool&gt;</b> — uma variável que guarda uma <b>função</b>: recebe um <code class="i">Jogo</code> e devolve <code class="i">bool</code>. <code class="i">jogo =&gt; ...</code> é a lambda: “dado um jogo, devolva isto”.</li>
+      <li data-k="3"><b>Action&lt;Jogo&gt;</b> — também guarda uma função, mas <b>sem retorno</b>: só faz uma ação (imprimir).</li>
+      <li data-k="4"><b>Sort com lambda</b> — a lambda <code class="i">(a, b) =&gt; ...</code> compara dois jogos pelo ano. <code class="i">CompareTo</code> devolve negativo, zero ou positivo, e o <code class="i">Sort</code> usa isso para ordenar.</li>
+    </ol>
+  </figure>
+  <pre class="term">--- 1. Agrupar por gênero ---
+Estratégia: 2 jogo(s)
+Cartas: 1 jogo(s)
+Cooperativo: 1 jogo(s)
+Aventura: 1 jogo(s)
+Gênero com mais jogos: Estratégia
+--- 2. JSON ---
+Jogos salvos: 5 | recarregados: 5
+Catan (Estratégia, 1995) - código 7898357410015
+--- 3. record + switch ---
+Catan está disponível para empréstimo.
+Dixit está emprestado, volte mais tarde.
+Código não encontrado.
+Pandemic está reservado para outro sócio.
+--- 4. Lambdas ---
+  Catan (1995)
+  Civilization VI (2016)</pre>
+  <p>O arquivo <code class="i">jogos.json</code> é gravado em <code class="i">bin/Debug/net10.0/arquivos/</code> (a pasta do programa em execução). Abra-o no Visual Studio para ver os blocos <code class="i">Tabuleiros</code> e <code class="i">Digitais</code>.</p>
+  <div class="box tip"><b class="t">Ligando no Program.cs</b><p>No método <code class="i">Exe11()</code> escreva <code class="i">Exercicio11.Executar();</code>. Se o Visual Studio não achar o nome, use <b>Ctrl+.</b> e aceite o <code class="i">using</code> sugerido.</p></div>
+  </div>
+  <label class="chk"><input type="checkbox" data-step="11"> Concluí o Exercício 11</label>
+</section>
+
+<!-- ======================= EXERCÍCIO 12 ======================= -->
+<section class="cap" id="ex12">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c4)">12</div><h2>Exercício 12 · Refatorando com os pilares de OOP, records e pattern matching</h2></div>
+  <div class="enun"><h4>Contexto</h4><p>Antes da integração final, uma revisão de código sugeriu que a hierarquia de jogos construída nos Exercícios 6 a 8 merece uma segunda passada. Alguns comportamentos ficaram espalhados entre as classes de um jeito que dificulta adicionar um terceiro subtipo no futuro.</p><h4>Tarefa</h4><ol>
+<li>Revise a hierarquia construída nos Exercícios 6 a 8, entidade central, os dois subtipos e a interface, e refatore pelo menos um ponto aplicando os pilares de OOP de forma mais rigorosa. Pode ser mover uma validação repetida para um método comum na classe abstrata, tornar mais específico um contrato da interface, ou ajustar uma propriedade que hoje permite um estado inconsistente. Avalie também se algum dos tipos se beneficiaria de virar um <code class="i">record</code>, além do usado no Exercício 11, ou de trocar uma cadeia de <code class="i">if/else</code> que verifica o tipo concreto da entidade central por um <code class="i">switch</code> com pattern matching. Aplique a mudança onde fizer sentido, ou justifique por escrito por que não.</li>
+<li>Escreva um parágrafo, de 6 a 10 linhas, explicando o que foi refatorado, qual pilar de OOP a mudança reforça e como isso facilitaria adicionar um terceiro subtipo ao sistema no futuro.</li>
+</ol></div>
+  <div class="box think"><b class="t">Tente antes de ver a solução</b><p>Crie os arquivos em <code class="i">Resolucoes/Exe12</code> e chame o seu código dentro do método <code class="i">Exe12()</code> do <code class="i">Program.cs</code>. Só abra a solução para conferir ou se travar de verdade. É assim que o conhecimento fixa.</p></div>
+  <button class="btn-sol" data-target="sol12">👀 Mostrar como fazer</button>
+  <div class="sol" id="sol12">
+  <p class="onde">📁 Arquivos novos: <b>Exe12/DescritorDeLocal.cs</b>, <b>Exe12/Exercicio12.cs</b> · Arquivos que você <b>edita</b> (já existiam): <b>Exe07/IEmprestavel.cs</b>, <b>Exe07/Jogo.cs</b>, <b>Exe07/JogoDeTabuleiro.cs</b>, <b>Exe07/JogoDigital.cs</b>, <b>Exe09/ServicoEmprestimo.cs</b></p>
+  <div class="box tip"><b class="t">Refatorar é editar o que já existe</b><p>Refatorar muda o <b>jeito</b> do código sem mudar o que ele <b>faz</b>. As classes continuam nas pastas onde nasceram (<code class="i">Exe07</code> e <code class="i">Exe09</code>); aqui você <b>edita</b> esses arquivos e cria na pasta <code class="i">Exe12</code> só o que é novo. Abaixo, cada arquivo aparece completo, com as linhas alteradas marcadas pelas bolinhas.</p></div>
+  <h4 style="margin:22px 0 4px">Passo 1 · Achar o cheiro ruim</h4>
+  <p>Olhe o <code class="i">ServicoEmprestimo</code> do Exercício 9. Ele pergunta “você é tabuleiro? você é digital?” para decidir <b>como</b> marcar o empréstimo. Se amanhã existir um terceiro subtipo, <b>esse serviço precisa ser editado</b>. É exatamente o que o polimorfismo deveria evitar: quem sabe marcar o empréstimo de um jogo é o <b>próprio jogo</b>.</p>
+  <h4 style="margin:22px 0 4px">Passo 2 · Contrato mais específico: a interface</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe07/IEmprestavel.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+public interface IEmprestavel
+{
+    bool PodeEmprestar();
+    «1|void RegistrarSaida();»
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>RegistrarSaida()</b> — novo item do contrato: todo jogo emprestável sabe se marcar como “saiu”. O contrato agora cobre a <b>pergunta</b> (pode?) e a <b>ação</b> (registrar).</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 3 · Cada subtipo cuida do seu próprio estado</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe07/Jogo.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+public abstract class Jogo : IEmprestavel
+{
+    private string _titulo;
+    private string _genero;
+    private int _anoLancamento;
+    private string _codigoBarras;
+
+    protected Jogo(string titulo, string genero, int anoLancamento, string codigoBarras)
+    {
+        _titulo = titulo;
+        _genero = genero;
+        AnoLancamento = anoLancamento;
+        _codigoBarras = codigoBarras;
+    }
+
+    public string Titulo { get { return _titulo; } set { _titulo = value; } }
+    public string Genero { get { return _genero; } set { _genero = value; } }
+    public int AnoLancamento
+    {
+        get { return _anoLancamento; }
+        set
+        {
+            if (value <= DateTime.Now.Year)
+            {
+                _anoLancamento = value;
+            }
+        }
+    }
+    public string CodigoBarras { get { return _codigoBarras; } set { _codigoBarras = value; } }
+
+    public abstract bool PodeEmprestar();
+    «1|public abstract void RegistrarSaida();»
+    public abstract string DescreverDisponibilidade();
+
+    public override string ToString()
+    {
+        return $"{_titulo} ({_genero}, {_anoLancamento}) - código {_codigoBarras}";
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>RegistrarSaida()</b> — mais um método abstrato: a classe-mãe exige, cada filha escreve o seu. É o único ponto que mudou neste arquivo.</li>
+    </ol>
+  </figure>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe07/JogoDeTabuleiro.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+public class JogoDeTabuleiro : Jogo
+{
+    public JogoDeTabuleiro(string titulo, string genero, int anoLancamento, string codigoBarras, string prateleira)
+        : base(titulo, genero, anoLancamento, codigoBarras)
+    {
+        Prateleira = prateleira;
+    }
+
+    «1|public string Prateleira { get; }»
+    public bool Emprestado { get; set; }
+
+    public override bool PodeEmprestar()
+    {
+        return !Emprestado;
+    }
+
+    «2|public override void RegistrarSaida()»
+    {
+        Emprestado = true;
+    }
+
+    public override string DescreverDisponibilidade()
+    {
+        if (Emprestado)
+        {
+            return $"Emprestado (exemplar da prateleira {Prateleira} está fora)";
+        }
+        return $"Disponível na prateleira {Prateleira}";
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>{ get; }</b> — sem <code class="i">set</code>: a prateleira só é definida no construtor. Um jogo não “muda de prateleira” sem querer: fim de um estado inconsistente possível. (O JSON continua funcionando: ele entrega o valor pelo construtor.)</li>
+      <li data-k="2"><b>RegistrarSaida()</b> — a lógica que estava no serviço agora mora aqui, junto do dado que ela altera. Esse é o <b>encapsulamento</b> funcionando.</li>
+    </ol>
+  </figure>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe07/JogoDigital.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+public class JogoDigital : Jogo
+{
+    private const int LicencasMaximas = 3;
+
+    public JogoDigital(string titulo, string genero, int anoLancamento, string codigoBarras, DateTime dataFimLicenca)
+        : base(titulo, genero, anoLancamento, codigoBarras)
+    {
+        DataFimLicenca = dataFimLicenca;
+    }
+
+    public DateTime DataFimLicenca { get; set; }
+    public int LicencasEmUso { get; set; }
+
+    public override bool PodeEmprestar()
+    {
+        bool licencaValida = DataFimLicenca >= DateTime.Today;
+        bool temLicencaLivre = LicencasEmUso < LicencasMaximas;
+        return licencaValida && temLicencaLivre;
+    }
+
+    «1|public override void RegistrarSaida()»
+    {
+        LicencasEmUso++;
+    }
+
+    public override string DescreverDisponibilidade()
+    {
+        if (DataFimLicenca < DateTime.Today)
+        {
+            return $"Indisponível (licença expirou em {DataFimLicenca:dd/MM/yyyy})";
+        }
+        if (LicencasEmUso >= LicencasMaximas)
+        {
+            return "Indisponível (todas as licenças em uso)";
+        }
+        return $"Disponível ({LicencasMaximas - LicencasEmUso} licença(s) livre(s))";
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>RegistrarSaida()</b> — para o jogo digital, “sair” significa ocupar mais uma licença. Cada subtipo faz do seu jeito, sem ninguém de fora precisar saber.</li>
+    </ol>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 4 · O serviço fica simples (sem if de tipo)</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe09/ServicoEmprestimo.cs">// De novo: usamos arquivos da pasta Exe07 (Jogo, JogoDeTabuleiro, JogoDigital) só com o using.
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe09;
+
+public class ServicoEmprestimo
+{
+    public void Emprestar(Jogo jogo)
+    {
+        if (!jogo.PodeEmprestar())
+        {
+            throw new JogoJaEmprestadoException(jogo.CodigoBarras);
+        }
+
+        «1|jogo.RegistrarSaida();»
+
+        Console.WriteLine($"Empréstimo registrado: {jogo.Titulo}");
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>jogo.RegistrarSaida()</b> — a cadeia de <code class="i">if/is</code> sumiu. O serviço não conhece mais <code class="i">JogoDeTabuleiro</code> nem <code class="i">JogoDigital</code>: um terceiro subtipo funcionaria aqui <b>sem editar nada</b>.</li>
+    </ol>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 5 · switch com pattern matching (onde faz sentido)</h4>
+  <p>Quando só precisamos de um <b>texto</b> que depende do tipo, e não faz sentido colocar esse texto dentro das classes, o <code class="i">switch</code> de pattern matching troca a cadeia de <code class="i">if/else is</code> por algo mais limpo:</p>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe12/DescritorDeLocal.cs">// A hierarquia Jogo continua na pasta Exe07: entra aqui com o using.
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe12;
+
+public static class DescritorDeLocal
+{
+    public static string Descrever(Jogo jogo)
+    {
+        return jogo «1|switch»
+        {
+            «2|JogoDeTabuleiro tabuleiro» => $"Prateleira {tabuleiro.Prateleira}",
+            JogoDigital digital => $"Licença até {digital.DataFimLicenca:dd/MM/yyyy}",
+            «3|_» => "Local desconhecido"
+        };
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>switch expression</b> — devolve um valor conforme o tipo do jogo. Cada linha é um caso.</li>
+      <li data-k="2"><b>tipo + variável</b> — o padrão de tipo checa e converte ao mesmo tempo (como o <code class="i">is</code> do Exercício 7), e a variável vale só naquela linha.</li>
+      <li data-k="3"><b>_</b> — caso padrão: se surgir um terceiro subtipo, cai aqui até alguém adicionar a linha dele.</li>
+    </ol>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 6 · Testar</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe12/Exercicio12.cs">// Aqui usamos duas pastas de exercícios anteriores: Exe07 (Jogo) e Exe09 (ServicoEmprestimo).
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe09;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe12;
+
+public class Exercicio12
+{
+    public static void Executar()
+    {
+        ServicoEmprestimo servico = new ServicoEmprestimo();
+        JogoDeTabuleiro catan = new JogoDeTabuleiro("Catan", "Estratégia", 1995, "7898357410015", "B-03");
+        JogoDigital hades = new JogoDigital("Hades", "Aventura", 2020, "7898357410053", new DateTime(2035, 12, 31));
+
+        Console.WriteLine(DescritorDeLocal.Descrever(catan));
+        Console.WriteLine(DescritorDeLocal.Descrever(hades));
+
+        servico.Emprestar(catan);
+        servico.Emprestar(hades);
+
+        try
+        {
+            servico.Emprestar(catan);
+        }
+        catch (JogoJaEmprestadoException ex)
+        {
+            Console.WriteLine($"Não foi possível emprestar: {ex.Message}");
+        }
+
+        Console.WriteLine(catan.DescreverDisponibilidade());
+        Console.WriteLine(hades.DescreverDisponibilidade());
+    }
+}</script>
+  </figure>
+  <pre class="term">Prateleira B-03
+Licença até 31/12/2035
+Empréstimo registrado: Catan
+Empréstimo registrado: Hades
+Não foi possível emprestar: O jogo de código 7898357410015 já está emprestado.
+Emprestado (exemplar da prateleira B-03 está fora)
+Disponível (2 licença(s) livre(s))</pre>
+  <h4 style="margin:22px 0 4px">Passo 7 · Quando NÃO usar record (a justificativa)</h4>
+  <div class="box think"><b class="t">Avaliamos e não aplicamos</b><p><code class="i">Jogo</code> e as filhas <b>não</b> devem virar <code class="i">record</code>: um jogo tem <b>estado que muda</b> (<code class="i">Emprestado</code>, <code class="i">LicencasEmUso</code>) e uma <b>identidade</b> (o código de barras), enquanto o record é pensado para dados imutáveis comparados pelo valor. O <code class="i">ResultadoDisponibilidade</code> do Exercício 11, sim, é um bom record: é só uma “fotografia” do estado num momento.</p></div>
+  <div class="box tip"><b class="t">Exemplo de parágrafo (6 a 10 linhas, escreva o seu com suas palavras)</b><p>Refatorei o fluxo de empréstimo. Antes, o <code>ServicoEmprestimo</code> usava uma cadeia de <code>if/is</code> para saber como marcar cada tipo de jogo como emprestado. Criei o método <code>RegistrarSaida()</code> na interface e na classe abstrata, e cada subtipo o implementa: o de tabuleiro liga <code>Emprestado</code> e o digital soma uma licença em uso. Com isso o serviço só chama <code>jogo.RegistrarSaida()</code>. A mudança reforça o <b>polimorfismo</b> e o <b>encapsulamento</b>, porque o código que altera o estado fica dentro da classe dona do estado. Também deixei <code>Prateleira</code> somente leitura para evitar um estado inconsistente. Para adicionar um terceiro subtipo, basta criar a nova classe e implementar os métodos abstratos: o serviço de empréstimo e a lista não precisam ser editados.</p></div>
+  <div class="box tip"><b class="t">Ligando no Program.cs</b><p>No método <code class="i">Exe12()</code> escreva <code class="i">Exercicio12.Executar();</code>. Se o Visual Studio não achar o nome, use <b>Ctrl+.</b> e aceite o <code class="i">using</code> sugerido.</p></div>
+  </div>
+  <label class="chk"><input type="checkbox" data-step="12"> Concluí o Exercício 12</label>
+</section>
+
+<!-- ======================= EXERCÍCIO 13 ======================= -->
+<section class="cap" id="ex13">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c5)">13</div><h2>Exercício 13 · Sistema integrado (capstone)</h2></div>
+  <div class="enun"><h4>Contexto</h4><p>É hora de reunir tudo em um único sistema coeso, pronto para ser apresentado à operação como um protótipo funcional.</p><h4>Tarefa</h4><ol>
+<li>Integre todas as funcionalidades construídas ao longo do AT em um único programa, com um menu de linha de comando: cadastrar item de qualquer um dos dois subtipos, listar itens, registrar a ação principal definida na especificação (emprestar) sobre um item, buscar pelo campo identificador único por busca linear, salvar e carregar em JSON, e consultar itens agrupados pelo atributo textual secundário. Incorpore a refatoração do Exercício 12.</li>
+<li>Defina um evento customizado <code class="i">ItemProcessado</code>, com uma classe de <code class="i">EventArgs</code> própria contendo o item e um timestamp, disparado pelo menu sempre que a ação principal é registrada sobre um item. Inscreva pelo menos dois handlers diferentes a esse evento (por exemplo, um que grava um log em arquivo e outro que atualiza um contador de ações do dia), e confirme no relatório que os dois disparam a cada ação registrada.</li>
+<li>Escreva um parágrafo final justificando, com argumentação técnica, pelo menos três decisões de design tomadas ao longo do sistema completo. Por exemplo: herança vs. interface, exceção vs. TryXxx, record vs. classe mutável.</li>
+<li>Responda por escrito, com suas próprias palavras, a três perguntas sobre o seu próprio sistema. Onde exatamente o polimorfismo evita um <code class="i">if/switch</code> de verificação de tipo no seu código? Se você precisasse adicionar um terceiro subtipo, quais partes do sistema mudariam e quais permaneceriam intactas, e por quê? E qual decisão de encapsulamento você mudaria se descobrisse, depois de pronto, que o campo estava sendo mal utilizado por outra parte do código?</li>
+</ol></div>
+  <div class="box think"><b class="t">Tente antes de ver a solução</b><p>Crie os arquivos em <code class="i">Resolucoes/Exe13</code> e chame o seu código dentro do método <code class="i">Exe13()</code> do <code class="i">Program.cs</code>. Só abra a solução para conferir ou se travar de verdade. É assim que o conhecimento fixa.</p></div>
+  <button class="btn-sol" data-target="sol13">👀 Mostrar como fazer</button>
+  <div class="sol" id="sol13">
+  <p class="onde">📁 Arquivos: <b>Exe13/ItemProcessadoEventArgs.cs</b>, <b>Exe13/LogEmArquivo.cs</b>, <b>Exe13/ContadorDoDia.cs</b>, <b>Exe13/MenuLudoteca.cs</b>, <b>Exe13/Exercicio13.cs</b></p>
+  <div class="box tip"><b class="t">Quase tudo já existe</b><p>O capstone <b>reaproveita</b> o que você fez: a hierarquia (Exe07, refatorada no 12), o serviço e o validador (Exe09), a busca, o JSON e o agrupamento (Exe11). Nada é copiado: usamos <code class="i">using</code>. A pasta <code class="i">Exe13</code> só ganha o que é novo: o evento, os dois handlers e o menu.</p></div>
+  <h4 style="margin:22px 0 4px">Passo 1 · Os dados do evento</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe13/ItemProcessadoEventArgs.cs">// A hierarquia Jogo continua na pasta Exe07: entra aqui com o using.
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe13;
+
+public class ItemProcessadoEventArgs «1|: EventArgs»
+{
+    public ItemProcessadoEventArgs(Jogo item)
+    {
+        Item = item;
+        «2|Momento = DateTime.Now;»
+    }
+
+    public Jogo Item { get; }
+    public DateTime Momento { get; }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>: EventArgs</b> — a classe-base dos “pacotes de informação” de eventos. A nossa herda dela e acrescenta o que queremos entregar aos ouvintes.</li>
+      <li data-k="2"><b>timestamp</b> — o momento exato em que o evento foi criado, gravado na hora.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 2 · Os dois handlers</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe13/LogEmArquivo.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe13;
+
+public class LogEmArquivo
+{
+    private readonly string _caminho;
+
+    public LogEmArquivo(string caminho)
+    {
+        _caminho = caminho;
+    }
+
+    «1|public void Registrar(object sender, ItemProcessadoEventArgs e)»
+    {
+        string linha = $"{e.Momento:yyyy-MM-dd HH:mm:ss} - empréstimo de {e.Item.Titulo} ({e.Item.CodigoBarras})";
+        «2|File.AppendAllText(_caminho, linha + Environment.NewLine);»
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>assinatura do handler</b> — para um <code class="i">EventHandler&lt;T&gt;</code>: recebe quem disparou (<code class="i">sender</code>) e os dados do evento (<code class="i">e</code>).</li>
+      <li data-k="2"><b>AppendAllText</b> — acrescenta a linha no final do arquivo (cria se não existir). Cada empréstimo vira uma linha de log.</li>
+    </ol>
+  </figure>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe13/ContadorDoDia.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe13;
+
+public class ContadorDoDia
+{
+    «1|public int Total { get; private set; }»
+
+    public void Contar(object sender, ItemProcessadoEventArgs e)
+    {
+        Total++;
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>private set</b> — só a própria classe altera o total; quem está de fora apenas lê. Segundo handler: mesma assinatura, outro trabalho.</li>
+    </ol>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 3 · O menu, em pedaços</h4>
+  <p>A classe <code class="i">MenuLudoteca</code> é grande, então vem em partes. A <b>primeira</b> traz o arquivo inteiro (<code class="i">using</code>, namespace e classe) com os campos, o evento e os métodos de leitura. As outras entram <b>dentro da classe</b>, antes da última chave <code class="i">}</code>. Na ordem em que compilam: o <code class="i">Executar</code> (o menu) vem por último, porque chama todos os outros.</p>
+  <div class="box warn"><b class="t">Não compile ainda</b><p>As partes seguintes ainda vão chegar. Só compile ao final do passo.</p></div>
+  <figure class="anat full">
+<script type="text/x-code" data-file="Resolucoes/Exe13/MenuLudoteca.cs">// O menu junta peças de três pastas: Exe07 (Jogo), Exe09 (exceção e validador) e Exe11 (JSON).
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe09;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe11;
+
+namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe13;
+
+public class MenuLudoteca
+{
+    «1|private List<Jogo> _jogos = new List<Jogo>();»
+    private ServicoEmprestimo _servico = new ServicoEmprestimo();
+    private string _caminhoJson;
+
+    «2|public event EventHandler<ItemProcessadoEventArgs> ItemProcessado;»
+
+    public MenuLudoteca(string caminhoJson)
+    {
+        _caminhoJson = caminhoJson;
+    }
+
+    private string LerTexto(string pergunta)
+    {
+        Console.Write(pergunta);
+        string texto = Console.ReadLine();
+        if (texto == null)
+        {
+            return null;
+        }
+        return texto.Trim();
+    }
+
+    private int LerInteiro(string pergunta)
+    {
+        while (true)
+        {
+            string texto = LerTexto(pergunta);
+            «3|if (texto == null)»
+            {
+                return 0;
+            }
+            if (int.TryParse(texto, out int valor))
+            {
+                return valor;
+            }
+            Console.WriteLine("Digite um número inteiro.");
+        }
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>_jogos</b> — a lista do sistema, em memória. As ferramentas já prontas (<code class="i">_servico</code>, <code class="i">ArquivoJogos</code>...) agem sobre ela.</li>
+      <li data-k="2"><b>EventHandler&lt;ItemProcessadoEventArgs&gt;</b> — o evento do enunciado: o delegate padrão do .NET para eventos, com o nosso pacote de dados. Quem quiser ser avisado se inscreve com <code class="i">+=</code>.</li>
+      <li data-k="3"><b>fim da entrada</b> — se não há mais o que ler (<code class="i">null</code>), devolvemos 0, que no menu significa “sair”. Evita laço infinito.</li>
+    </ol>
+  </figure>
+  <figure class="anat full">
+<script type="text/x-code" data-file="Resolucoes/Exe13/MenuLudoteca.cs (continuação)">// continuação de Resolucoes/Exe13/MenuLudoteca.cs: adicione o código abaixo DENTRO da classe MenuLudoteca { }, antes da última chave
+
+    private string LerCodigoValido()
+    {
+        while (true)
+        {
+            string texto = LerTexto("Código de barras (13 números): ");
+            if (texto == null)
+            {
+                return null;
+            }
+            if («1|ValidadorCodigo.TryValidarCodigo(texto, out string codigo)»)
+            {
+                return codigo;
+            }
+            Console.WriteLine("Código inválido. Digite exatamente 13 números.");
+        }
+    }
+
+    private void CadastrarTabuleiro()
+    {
+        string codigo = LerCodigoValido();
+        if (codigo == null)
+        {
+            return;
+        }
+        string titulo = LerTexto("Título: ");
+        string genero = LerTexto("Gênero: ");
+        int ano = LerInteiro("Ano de lançamento: ");
+        string prateleira = LerTexto("Prateleira (ex.: B-03): ");
+
+        «2|_jogos.Add(new JogoDeTabuleiro(titulo, genero, ano, codigo, prateleira));»
+        Console.WriteLine("Jogo de tabuleiro cadastrado!");
+    }
+
+    private void CadastrarDigital()
+    {
+        string codigo = LerCodigoValido();
+        if (codigo == null)
+        {
+            return;
+        }
+        string titulo = LerTexto("Título: ");
+        string genero = LerTexto("Gênero: ");
+        int ano = LerInteiro("Ano de lançamento: ");
+        int dias = LerInteiro("Dias de licença a partir de hoje: ");
+
+        _jogos.Add(new JogoDigital(titulo, genero, ano, codigo, DateTime.Today.AddDays(dias)));
+        Console.WriteLine("Jogo digital cadastrado!");
+    }</script>
+    <ol class="legend">
+      <li data-k="1"><b>TryValidarCodigo</b> — o <code class="i">TryXxx</code> do Exercício 9, reaproveitado. Repete a pergunta até o código ser válido.</li>
+      <li data-k="2"><b>Add</b> — o mesmo <code class="i">Add</code> da lista, com o subtipo certo. A lista aceita os dois porque guarda o tipo base.</li>
+    </ol>
+  </figure>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe13/MenuLudoteca.cs (continuação)">// continuação de Resolucoes/Exe13/MenuLudoteca.cs: adicione o código abaixo DENTRO da classe MenuLudoteca { }, antes da última chave
+
+    private void Listar()
+    {
+        if (_jogos.Count == 0)
+        {
+            Console.WriteLine("Nenhum jogo cadastrado.");
+            return;
+        }
+
+        foreach (Jogo jogo in _jogos)
+        {
+            Console.WriteLine($"{jogo} -> «1|{jogo.DescreverDisponibilidade()}»");
+        }
+    }
+
+    private void Buscar()
+    {
+        string codigo = LerTexto("Código de barras a buscar: ");
+        ResultadoDisponibilidade resultado = «2|ConsultaJogos.BuscarPorCodigo(_jogos, codigo)»;
+        Console.WriteLine(ConsultaJogos.DescreverMensagem(resultado));
+    }
+
+    private void ConsultarPorGenero()
+    {
+        Dictionary<string, List<Jogo>> porGenero = «3|AgrupadorDeJogos.Agrupar(_jogos)»;
+
+        foreach (KeyValuePair<string, List<Jogo>> par in porGenero)
+        {
+            Console.WriteLine($"{par.Key}: {par.Value.Count} jogo(s)");
+            foreach (Jogo jogo in par.Value)
+            {
+                Console.WriteLine($"   - {jogo.Titulo}");
+            }
+        }
+    }</script>
+    <ol class="legend">
+      <li data-k="1"><b>polimorfismo</b> — o menu lista jogos de tabuleiro e digitais com o mesmo código, e cada um se descreve do seu jeito. Nenhum <code class="i">if</code> de tipo.</li>
+      <li data-k="2"><b>busca linear</b> — a do Exercício 11: percorre a lista até achar. Devolve o record com o estado, ou <code class="i">null</code>.</li>
+      <li data-k="3"><b>Agrupar</b> — o agrupamento do Exercício 11, sem reescrever nada.</li>
+    </ol>
+  </figure>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe13/MenuLudoteca.cs (continuação)">// continuação de Resolucoes/Exe13/MenuLudoteca.cs: adicione o código abaixo DENTRO da classe MenuLudoteca { }, antes da última chave
+
+    private void Emprestar()
+    {
+        string codigo = LerTexto("Código do jogo a emprestar: ");
+
+        Jogo encontrado = null;
+        foreach (Jogo jogo in _jogos)
+        {
+            if (jogo.CodigoBarras == codigo)
+            {
+                encontrado = jogo;
+                break;
+            }
+        }
+
+        if (encontrado == null)
+        {
+            Console.WriteLine("Código não encontrado.");
+            return;
+        }
+
+        try
+        {
+            _servico.Emprestar(encontrado);
+
+            «1|if (ItemProcessado != null)»
+            {
+                «2|ItemProcessado(this, new ItemProcessadoEventArgs(encontrado));»
+            }
+        }
+        catch (JogoJaEmprestadoException ex)
+        {
+            Console.WriteLine($"Não foi possível emprestar: {ex.Message}");
+        }
+    }</script>
+    <ol class="legend">
+      <li data-k="1"><b>só se há ouvintes</b> — evento sem inscritos é <code class="i">null</code>. Sem essa checagem, o disparo daria erro.</li>
+      <li data-k="2"><b>disparo</b> — chama todos os handlers inscritos (o log e o contador), passando quem disparou (<code class="i">this</code>) e o pacote com o jogo e o horário. Fica <b>dentro do try</b>: se o empréstimo falhar, o evento nem é disparado.</li>
+    </ol>
+  </figure>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe13/MenuLudoteca.cs (continuação)">// continuação de Resolucoes/Exe13/MenuLudoteca.cs: adicione o código abaixo DENTRO da classe MenuLudoteca { }, antes da última chave
+
+    private void SalvarJson()
+    {
+        ArquivoJogos.Salvar(_jogos, _caminhoJson);
+        Console.WriteLine($"Salvo em {_caminhoJson}");
+    }
+
+    private void CarregarJson()
+    {
+        if (!File.Exists(_caminhoJson))
+        {
+            Console.WriteLine("Ainda não existe arquivo salvo.");
+            return;
+        }
+
+        _jogos = ArquivoJogos.Carregar(_caminhoJson);
+        Console.WriteLine($"{_jogos.Count} jogo(s) carregado(s).");
+    }</script>
+  </figure>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe13/MenuLudoteca.cs (continuação)">// continuação de Resolucoes/Exe13/MenuLudoteca.cs: adicione o código abaixo DENTRO da classe MenuLudoteca { }, antes da última chave
+
+    public void Executar()
+    {
+        int opcao = -1;
+        «1|while (opcao != 0)»
+        {
+            Console.WriteLine();
+            Console.WriteLine("=== LUDOTECA DADO & CIA ===");
+            Console.WriteLine("1 - Cadastrar jogo de tabuleiro");
+            Console.WriteLine("2 - Cadastrar jogo digital");
+            Console.WriteLine("3 - Listar jogos");
+            Console.WriteLine("4 - Emprestar um jogo");
+            Console.WriteLine("5 - Buscar por código de barras");
+            Console.WriteLine("6 - Salvar em JSON");
+            Console.WriteLine("7 - Carregar do JSON");
+            Console.WriteLine("8 - Jogos por gênero");
+            Console.WriteLine("0 - Sair");
+
+            opcao = LerInteiro("Escolha: ");
+
+            «2|switch (opcao)»
+            {
+                case 1: CadastrarTabuleiro(); break;
+                case 2: CadastrarDigital(); break;
+                case 3: Listar(); break;
+                case 4: Emprestar(); break;
+                case 5: Buscar(); break;
+                case 6: SalvarJson(); break;
+                case 7: CarregarJson(); break;
+                case 8: ConsultarPorGenero(); break;
+                case 0: Console.WriteLine("Até logo!"); break;
+                default: Console.WriteLine("Opção inválida."); break;
+            }
+        }
+    }</script>
+    <ol class="legend">
+      <li data-k="1"><b>while (opcao != 0)</b> — o menu repete até o operador escolher 0. Por isso o <code class="i">Executar</code> vem por último: ele chama tudo.</li>
+      <li data-k="2"><b>switch</b> — cada número chama o método certo. É a “central de comandos” do sistema.</li>
+    </ol>
+  </figure>
+  <p>Agora sim: compile. Falta só ligar tudo no <code class="i">Exercicio13</code>, inscrevendo os dois handlers <b>antes</b> de abrir o menu.</p>
+  <h4 style="margin:22px 0 4px">Passo 4 · Inscrever os handlers e abrir o menu</h4>
+  <figure class="anat">
+<script type="text/x-code" data-file="Resolucoes/Exe13/Exercicio13.cs">namespace CsharpLivecodeTri1AtRevisao.Resolucoes.Exe13;
+
+public class Exercicio13
+{
+    public static void Executar()
+    {
+        string pasta = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "arquivos");
+        if (!Directory.Exists(pasta))
+        {
+            Directory.CreateDirectory(pasta);
+        }
+
+        MenuLudoteca menu = new MenuLudoteca(Path.Combine(pasta, "ludoteca.json"));
+        LogEmArquivo log = new LogEmArquivo(Path.Combine(pasta, "log.txt"));
+        ContadorDoDia contador = new ContadorDoDia();
+
+        «1|menu.ItemProcessado += log.Registrar;»
+        «2|menu.ItemProcessado += contador.Contar;»
+
+        menu.Executar();
+
+        Console.WriteLine($"Empréstimos registrados hoje: {contador.Total}");
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>primeiro handler</b> — a cada empréstimo, o log grava uma linha em <code class="i">arquivos/log.txt</code>.</li>
+      <li data-k="2"><b>segundo handler</b> — a cada empréstimo, o contador soma 1. Os dois disparam a cada ação, e o menu nem sabe que eles existem.</li>
+    </ol>
+  </figure>
+  <h4 style="margin:22px 0 4px">Passo 5 · Rodar um roteiro de teste</h4>
+  <p>Cadastre um jogo de tabuleiro e um digital, liste, empreste o mesmo jogo duas vezes (a segunda dá erro tratado), busque, salve, carregue e veja os gêneros. Um roteiro possível (mostrando só as partes principais):</p>
+  <pre class="term">
+=== LUDOTECA DADO &amp; CIA ===
+1 - Cadastrar jogo de tabuleiro
+2 - Cadastrar jogo digital
+3 - Listar jogos
+4 - Emprestar um jogo
+5 - Buscar por código de barras
+6 - Salvar em JSON
+7 - Carregar do JSON
+8 - Jogos por gênero
+0 - Sair
+Escolha: 1
+Código de barras (13 números): 123
+Código inválido. Digite exatamente 13 números.
+Código de barras (13 números): 7898357410015
+Título: Catan
+Gênero: Estratégia
+Ano de lançamento: 1995
+Prateleira (ex.: B-03): B-03
+Jogo de tabuleiro cadastrado!
+
+(menu)
+Escolha: 2
+Código de barras (13 números): 7898357410053
+Título: Hades
+Gênero: Aventura
+Ano de lançamento: 2020
+Dias de licença a partir de hoje: 30
+Jogo digital cadastrado!
+
+(menu)
+Escolha: 3
+Catan (Estratégia, 1995) - código 7898357410015 -&gt; Disponível na prateleira B-03
+Hades (Aventura, 2020) - código 7898357410053 -&gt; Disponível (3 licença(s) livre(s))
+
+(menu)
+Escolha: 4
+Código do jogo a emprestar: 7898357410015
+Empréstimo registrado: Catan
+
+(menu)
+Escolha: 4
+Código do jogo a emprestar: 7898357410015
+Não foi possível emprestar: O jogo de código 7898357410015 já está emprestado.
+
+(menu)
+Escolha: 5
+Código de barras a buscar: 7898357410015
+Catan está emprestado, volte mais tarde.
+
+(menu)
+Escolha: 6
+Salvo em ...\bin\Debug\net10.0\arquivos\ludoteca.json
+
+(menu)
+Escolha: 7
+2 jogo(s) carregado(s).
+
+(menu)
+Escolha: 8
+Estratégia: 1 jogo(s)
+   - Catan
+Aventura: 1 jogo(s)
+   - Hades
+
+(menu)
+Escolha: 0
+Até logo!
+Empréstimos registrados hoje: 1</pre>
+  <p>Para o relatório: abra <code class="i">arquivos/log.txt</code> (tem <b>uma linha</b>, do empréstimo que deu certo) e note que o contador mostrou <b>1</b>. As duas coisas aconteceram a partir do mesmo evento: é a prova de que os dois handlers dispararam.</p>
+  <h4 style="margin:22px 0 4px">Passo 6 · O parágrafo final e as três perguntas</h4>
+  <div class="box tip"><b class="t">Exemplo do parágrafo de decisões (escreva o seu com suas palavras)</b><p><b>Interface além da herança:</b> <code>IEmprestavel</code> define o comportamento, e <code>Jogo</code> define o que o jogo é; assim, no futuro, outras coisas emprestáveis entram sem herdar de <code>Jogo</code>. <b>TryXxx em vez de exceção:</b> o código de barras inválido é um erro comum de digitação, por isso <code>TryValidarCodigo</code> devolve <code>bool</code>; já <code>JogoJaEmprestadoException</code> é reservada para uma violação real da regra de negócio. <b>Record para o resultado da consulta:</b> <code>ResultadoDisponibilidade</code> é só uma fotografia do estado, imutável; já <code>Jogo</code> é classe, pois seu estado muda e ele tem identidade.</p></div>
+  <div class="box tip"><b class="t">Exemplo de respostas às três perguntas (use as suas palavras)</b><p><b>Polimorfismo:</b> em <code>Listar</code> e em <code>ServicoEmprestimo.Emprestar</code>: chamo <code>DescreverDisponibilidade()</code> e <code>RegistrarSaida()</code> pela referência <code>Jogo</code>, sem <code>if</code> de tipo. <b>Terceiro subtipo:</b> mudaria só a nova classe (e a linha dele no <code>DescritorDeLocal</code> e no <code>ArquivoJogos</code>); ficariam intactos o serviço, o menu, o evento e a busca. <b>Encapsulamento:</b> se descobrisse que <code>Emprestado</code> ou <code>LicencasEmUso</code> estão sendo alterados por fora, trocaria o <code>set</code> público por <code>private set</code> e deixaria só <code>RegistrarSaida()</code> mudar o estado (ajustando o JSON para ler esses campos).</p></div>
+  <div class="box tip"><b class="t">Ligando no Program.cs</b><p>No método <code class="i">Exe13()</code> escreva <code class="i">Exercicio13.Executar();</code>. Se o Visual Studio não achar o nome, use <b>Ctrl+.</b> e aceite o <code class="i">using</code> sugerido.</p></div>
+  </div>
+  <label class="chk"><input type="checkbox" data-step="13"> Concluí o Exercício 13</label>
+</section>
+
+<!-- ======================= PROGRAM.CS ======================= -->
+<section class="cap" id="cprog">
+  <div class="cap-head"><div class="cap-num" style="background:var(--c2)">★</div><h2>O Program.cs completo</h2></div>
+  <p class="lead">Este é o <code class="i">Program.cs</code> com os 13 exercícios ligados. As chamadas que pedem digitação (3, 4 e 13) estão comentadas: descomente <b>uma por vez</b> para testar.</p>
+  <figure class="anat full">
+<script type="text/x-code" data-file="Program.cs">«1|using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe01;»
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe02;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe03;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe04;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe05;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe06;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe07;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe08;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe09;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe10;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe11;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe12;
+using CsharpLivecodeTri1AtRevisao.Resolucoes.Exe13;
+
+public class Program
+{
+    public static void Main(string[] args)
+    {
+        // COMO USAR ESTE ARQUIVO
+        // 1) Crie as classes, interfaces e arquivos de cada exercício dentro da pasta
+        //    Resolucoes/ExeXX correspondente (um arquivo por classe ou interface).
+        // 2) Aqui no Program.cs, o método ExeXX só CHAMA o que você criou na pasta.
+        //    Exemplo: faça o Exercício 1 em Resolucoes/Exe01 e chame esse código dentro do método Exe01().
+        // 3) Para testar um exercício por vez, comente as chamadas dos outros aqui no Main.
+        // 4) Se o Visual Studio não reconhecer o nome de uma classe, use Ctrl+. e escolha o using sugerido.
+        Exe01();
+        Exe02();
+        «2|// Exe03();»   // pede digitação: descomente para testar
+        // Exe04();   // pede digitação: descomente para testar
+        Exe05();
+        Exe06();
+        Exe07();
+        Exe08();
+        Exe09();
+        Exe10();
+        Exe11();
+        Exe12();
+        // Exe13();   // abre o menu: descomente para testar
+    }
+
+    «3|public static void Exe01()»
+    {
+        Exercicio01.Executar();
+    }
+
+    public static void Exe02()
+    {
+        Exercicio02.Executar();
+    }
+
+    public static void Exe03()
+    {
+        Exercicio03.Executar();
+    }
+
+    public static void Exe04()
+    {
+        Exercicio04.Executar();
+    }
+
+    public static void Exe05()
+    {
+        Exercicio05.Executar();
+    }
+
+    public static void Exe06()
+    {
+        Exercicio06.Executar();
+    }
+
+    public static void Exe07()
+    {
+        Exercicio07.Executar();
+    }
+
+    public static void Exe08()
+    {
+        Exercicio08.Executar();
+    }
+
+    public static void Exe09()
+    {
+        Exercicio09.Executar();
+    }
+
+    public static void Exe10()
+    {
+        Exercicio10.Executar();
+    }
+
+    public static void Exe11()
+    {
+        Exercicio11.Executar();
+    }
+
+    public static void Exe12()
+    {
+        Exercicio12.Executar();
+    }
+
+    public static void Exe13()
+    {
+        Exercicio13.Executar();
+    }
+}</script>
+    <ol class="legend">
+      <li data-k="1"><b>using</b> — uma linha para cada pasta de exercício. É o que permite escrever só <code class="i">Exercicio01</code> em vez do endereço completo. Se esquecer um, o Visual Studio oferece o <code class="i">using</code> com <b>Ctrl+.</b>.</li>
+      <li data-k="2"><b>comentar uma chamada</b> — as chamadas que pedem digitação ficam comentadas (<code class="i">//</code>) para o programa não parar esperando. Descomente só a que quiser testar.</li>
+      <li data-k="3"><b>método ExeXX</b> — só chama o <code class="i">Executar()</code> da classe do exercício, que mora na pasta dele.</li>
+    </ol>
+    <p class="hint">👆 Passe o mouse nos itens da legenda (ou nas palavras coloridas).</p>
+  </figure>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Livecode de prática do AT</b> · Desenvolvimento Back-End com C# · Ludoteca Dado &amp; Cia.<br>
+    O código completo de cada exercício está dentro da solução do próprio exercício, e o Program.cs completo está no último capítulo.<br>
+    📦 Repositório: <a href="https://github.com/turms-infnet/csharp-livecode-tri1-at-revisao" target="_blank" rel="noopener">github.com/turms-infnet/csharp-livecode-tri1-at-revisao</a>
+  </div>
+</footer>
+
+<script>
+/* ===== realce de sintaxe simples (C#) ===== */
+const KW = new Set("public private protected static void class record abstract interface namespace using new return if else foreach for while switch case break continue default readonly init get set out ref bool int string char double byte decimal true false null this base try catch finally throw event delegate override virtual in is as const var".split(" "));
+const TY = new Set("string int bool void char double byte decimal DateTime Dictionary List Console Environment File Path Directory FileStream JsonSerializer JsonSerializerOptions KeyValuePair Action Func EventHandler EventArgs Exception AppDomain Jogo JogoDeTabuleiro JogoDigital IEmprestavel Ludoteca ServicoEmprestimo JogoJaEmprestadoException ValidadorCodigo PlanoPrateleiras ResultadoDisponibilidade DadosLudoteca ArquivoJogos AgrupadorDeJogos ConsultaJogos AcervoDeExemplo DescritorDeLocal ItemProcessadoEventArgs LogEmArquivo ContadorDoDia MenuLudoteca Program Exercicio01 Exercicio02 Exercicio03 Exercicio04 Exercicio05 Exercicio06 Exercicio07 Exercicio08 Exercicio09 Exercicio10 Exercicio11 Exercicio12 Exercicio13".split(" "));
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function hl(s){
+  const re=/(\/\/.*)|(\$?@?"(?:[^"\\]|\\.)*")|\b(\d+(?:\.\d+)?)\b|\b([A-Za-z_]\w*)\b(\s*\()?/g;
+  let out="",last=0,m;
+  while((m=re.exec(s))){
+    out+=esc(s.slice(last,m.index));
+    if(m[1]) out+='<span class="t-cm">'+esc(m[1])+'</span>';
+    else if(m[2]) out+='<span class="t-st">'+esc(m[2])+'</span>';
+    else if(m[3]) out+='<span class="t-nu">'+m[3]+'</span>';
+    else{
+      const id=m[4]; let c="";
+      if(KW.has(id)) c="t-kw"; else if(TY.has(id)) c="t-ty"; else if(m[5]) c="t-fn";
+      out+= c ? '<span class="'+c+'">'+id+'</span>'+esc(m[5]||"") : esc(m[0]);
+    }
+    last=re.lastIndex;
+  }
+  return out+esc(s.slice(last));
+}
+/* o texto vem de <script type="text/x-code">: &lt; &gt; escritos à mão (XML) viram < > antes do realce */
+function build(src,raw){
+  const re=/«(\d+)\|([^»]*)»/g; let last=0,m,html="";
+  while((m=re.exec(src))){
+    html+=hl(src.slice(last,m.index));
+    const k=+m[1];
+    html+='<span class="mk c'+(((k-1)%8)+1)+'" data-k="'+k+'">'+hl(m[2])+'</span>';
+    last=re.lastIndex;
+  }
+  return html+hl(src.slice(last));
+}
+
+/* ===== monta cada figura de código anotado ===== */
+document.querySelectorAll("figure.anat").forEach(fig=>{
+  const sc=fig.querySelector('script[type="text/x-code"]');
+  const win=document.createElement("div"); win.className="codewin";
+  win.innerHTML='<div class="bar"><i></i><i></i><i></i> '+(sc.dataset.file||"")+'</div><pre class="code"></pre>';
+  const texto=sc.textContent.replace(/^\n/,"").replace(/&lt;/g,"<").replace(/&gt;/g,">");
+  win.querySelector("pre").innerHTML=build(texto);
+  sc.replaceWith(win);
+  fig.querySelectorAll("ol.legend li").forEach(li=>{
+    const k=+li.dataset.k; li.classList.add("c"+(((k-1)%8)+1));
+    li.insertAdjacentHTML("afterbegin",'<span class="n">'+k+'</span>');
+  });
+  const set=(k,on)=>{
+    fig.querySelectorAll('.mk[data-k="'+k+'"]').forEach(e=>e.classList.toggle("on",on));
+    fig.querySelectorAll('ol.legend li[data-k="'+k+'"]').forEach(e=>e.classList.toggle("on",on));
+  };
+  fig.querySelectorAll(".mk,ol.legend li").forEach(el=>{
+    el.addEventListener("mouseenter",()=>set(el.dataset.k,true));
+    el.addEventListener("mouseleave",()=>set(el.dataset.k,false));
+  });
+});
+
+/* ===== quizzes ===== */
+document.querySelectorAll(".quiz").forEach(q=>{
+  const right=+q.dataset.a, bs=q.querySelectorAll("button");
+  bs.forEach((b,i)=>b.addEventListener("click",()=>{
+    if(q.classList.contains("done")) return;
+    b.classList.add(i===right?"ok":"no");
+    if(i!==right){ if(!b.textContent.startsWith("✗")) b.textContent="✗ "+b.textContent; return; }
+    b.textContent="✓ "+b.textContent;
+    q.classList.add("done");
+  }));
+});
+
+/* ===== checklist de progresso (salva no navegador) ===== */
+const chks=[...document.querySelectorAll(".chk input")];
+const KEY="livecode-at-ludoteca-progresso";
+let saved={}; try{saved=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
+function refresh(){
+  const n=chks.filter(c=>c.checked).length, pct=Math.round(100*n/chks.length);
+  document.getElementById("prog").style.width=pct+"%";
+  document.getElementById("pct").textContent=pct+"% concluído";
+}
+chks.forEach(c=>{
+  c.checked=!!saved[c.dataset.step]; c.parentElement.classList.toggle("done",c.checked);
+  c.addEventListener("change",()=>{
+    c.parentElement.classList.toggle("done",c.checked);
+    saved[c.dataset.step]=c.checked; try{localStorage.setItem(KEY,JSON.stringify(saved))}catch(e){}
+    refresh();
+  });
+});
+refresh();
+
+/* ===== antes de imprimir: abre todos os laboratórios ===== */
+window.addEventListener("beforeprint",()=>document.querySelectorAll("details").forEach(d=>d.open=true));
+
+/* ===== botões "Mostrar como fazer" ===== */
+document.querySelectorAll(".btn-sol").forEach(btn=>{
+  const alvo=document.getElementById(btn.dataset.target);
+  btn.addEventListener("click",()=>{
+    const abre=!alvo.classList.contains("open");
+    alvo.classList.toggle("open",abre);
+    btn.classList.toggle("open",abre);
+    btn.textContent=abre?"🙈 Esconder a solução":"👀 Mostrar como fazer";
+  });
+});
+</script>
+</body>
+</html>
